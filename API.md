@@ -21,6 +21,9 @@
   * [Chain-closers](#chain-closers)
       + [`.result()`](#wiki-.result)
       + [`.arguments()`](#wiki-.arguments)
+* [features](#features):
+  + [`test.typeof( value )`](#wiki-test.typeof)
+  + [`test.trace()`](#wiki-test.trace)
 
 ##Basic properties
 Basic API availible through `test` object
@@ -120,16 +123,80 @@ test.them( [1,2], 2 )
     ```
 + <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
     
-    Uses `test.typeof()` function - more powerfull then common `typeof()`. It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
+    Uses `test.typeof()` function - more powerful then common `typeof()`. It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
 
-    There no matter Case of type name. Feel free to use 'String' or 'string' or 'StRiNg' etc.
+    There no matter case of type name. Feel free to use 'String' or 'string' or 'StRiNg' etc.
     ```javascript
+// Next tests will pass
+test.type( 1, 'number' )
+test.type( 'text', 'String' )
+test.type( alert, 'function' )
 
+// Next tests will pass
+test.type( 'text', 'number' )
+test.type( alert, 'String' )
+test.type( 1, 'function' )
+
+// Next line will return error
+test.type( )
+test.type( 1 )
+test.type( 1, 2 )
+test.type( 1, 'myType' )
+test.type( 1, 'number', 3 )
     ```
-+ <a name="test.types"></a> `test.types( values [, type] )` - checks the equality among the types of all values in `values`.
++ <a name="test.types"></a> `test.types( values [, type] )` - checks the equality between types of all values in `values`. If `type` defined - types of values will be compared with it.
 
+    Is similar to `test.type( value, type )` but check types more then 1 values, but they must be contained in `values` array.
+    ```javascript
+// Next tests will pass
+test.types( [1,2,3,new Number()] )
+test.types( [1,2], 'number' )
+test.types( ['asd','dsa'], 'string' )
+
+// Next tests will fail
+test.types( [1,2,'text'] )
+test.types( ['asd','dsa'], 'number' )
+
+// Next line will return error
+test.types( )
+test.types( 1 )
+test.types( 1, 2 )
+test.types( 1, 'number' )
+test.types( [1,2], 'myType' )
+test.types( [1,2], 'number', 3 )
+    ```
 ###groups
-+ <a name="test.group-new"></a> `test.group( name, function(){ ... } )` - make new group
+Groups are extrimly useful tool, which allows multi-level combining tests.
++ <a name="test.group-new"></a> `test.group( name, function(){ ... } )` - made new group.
+    
+    If group already exist on current level, extend it.
+    ```javascript
+// will make group with group in it
+test.group('first group',function(){
+    // ... here goes first tests
+    test.group('group in first group',function(){
+        // ... here goes second tests
+    });
+    // ... here goes third tests
+});
+
+// add tests to group 'first group'
+test.group('first group',function(){
+    // ... here goes fourth tests
+});
+    ```
+    Code above is similar to:
+    ```javascript
+// will make group with group in it
+test.group('first group',function(){
+    // ... here goes first tests
+    test.group('group in first group',function(){
+        // ... here goes second tests
+    });
+    // ... here goes third tests
+    // ... here goes fourth tests
+});
+    ```
 + <a name="test.group-link"></a> `test.group( name )` - return link to group
 
 ###Attributes:
@@ -145,3 +212,8 @@ test.them( [1,2], 2 )
 ###Chain-closers
 + <a name=".result"></a> `.result()` - return result of test/group
 + <a name=".arguments"></a> `.arguments()` - return single argument or array of arguments from test **(not from group!)**
+
+
+##features
++ <a name="test.typeof"></a> `test.typeof( value )` - determines the type of `value`.
++ <a name="test.trace"></a> `test.trace()` - return list *(joined by "\n")* of lines in your code that have been performed to call the current line.
