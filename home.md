@@ -1,25 +1,19 @@
-All API availible through object `test`.
+##[properties](//github.com/titulus/testit/wiki/api)
+Methods:
++ [done](//github.com/titulus/testit/wiki/result) - `test.done()`.
++ [tests](//github.com/titulus/testit/wiki/tests) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`.
++ [groups](//github.com/titulus/testit/wiki/groups)- `test.group( name [, function(){ ... }] )`.
++ [features](//github.com/titulus/testit/wiki/features) - `test.typeof( entity )`, `test.trace()`.
+Attributes:
++ [root](//github.com/titulus/testit/wiki/root) - `test.root`
 
-tests:
-+ `test.it( value )`
-+ `test.it( value1, value2 )`
-+ `test.them( values )`
-+ `test.type( value, type )`
-+ `test.types( values [, type] )`
 
-groups - `test.group( name [, function(){ ... }] )`
+##[Chaining](//github.com/titulus/testit/wiki/chaining)
++ [Chain-openers](//github.com/titulus/testit/wiki/chaining#openers) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`, `test.group( name [, function(){ ... }] )`
++ [Chain-links](//github.com/titulus/testit/wiki/chaining#links) -  `.comment( text )` , `.callback( funcIfpass [, funcIffail [, funcIferror]])`
++ [Chain-closers](//github.com/titulus/testit/wiki/chaining#closers) -  `.result()` , `.arguments()`
 
-Test and groups are chain-openers.
-
-Chain-links
-+ `.comment( text )`
-+ `.callback( funcIfpass [, funcIffail [, funcIferror]])`
-
-Chain-closers
-+ `.result()`
-+ `.arguments()`
-
-Chaining
+example
 ```javascript
 test.it(some)
      .comment('comment to test')
@@ -30,7 +24,8 @@ test.group('group', function(){ ... })
      .result(); // -> true/false
 ```
 
-Nesting:
+##[Nesting](//github.com/titulus/testit/wiki/nesting)
+example
 ```javascript
 test.group('first group',function(){
   ...
@@ -41,8 +36,7 @@ test.group('first group',function(){
 });
 test.group('first group').group('second group',function(){ ... });
 ```
-Test code must be ended by `test.done()`
 
-Some features:
-+ `test.typeof( entity )`
-+ `test.trace()`
+##[etc](//github.com/titulus/testit/wiki/etc#install)
++ [Install](//github.com/titulus/testit/wiki/etc#install)
++ [example](//github.com/titulus/testit/wiki/etc#example)
