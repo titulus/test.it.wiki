@@ -241,10 +241,10 @@ test.group('non existing group')
 ###Attributes:
 + <a name="test.root"></a> `test.root` - return zero-level group.
   
-  All result will get in it. Any type of output bases on it.
+    All result will get in it. Any type of output bases on it.
 
-  Empty root has structure:
-  ```javascript
+    Empty root has structure:
+    ```javascript
 {
     type: "group",
     name: "root",
@@ -275,7 +275,9 @@ chainOpener()
   .chainCloser();
 ```
 
-###Chain-openers - [test](API#test) and [groups](API#groups).
+###Chain-openers
++ [test](API#test)
++ [groups](API#groups)
 
 ###Chain-links
 + <a name=".comment"></a> `.comment( text )` - add comment to test/group
