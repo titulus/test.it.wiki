@@ -30,16 +30,17 @@ Basic API availible through `test` object
 ###Methods:
 + <a name="test.done"></a> `test.done()` - outputs the result to the console.
 
-This method **must be** a last line of code in your tests.
+    This method **must be** a last line of code in your tests.
 
-example:
-```javascript
-var a = 1;
-var b = 2;
-test.it(a+b === 3);
+    example:
+    ```javascript
+    var a = 1;
+    var b = 2;
+    test.it(a+b === 3);
 
-test.done(); // outputs result
-```
+    test.done(); // outputs result
+    ```
+
 ![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
 
 
@@ -49,7 +50,7 @@ Tests is basic functional of *test.it* framework.
 They all:
 + check some received value or values;
 + can receive exact number of arguments *(return an error instead of the value if not)*;
-+ add their result in the [current level stack](#groups).
++ add their result in the [current level stack](API#groups).
 
 There are list of all availible tests (v.1.0.0):
 + <a name="test.it-nonfalse"></a> `test.it( value )` - checks `value` for non-false value.
@@ -107,7 +108,7 @@ test.it( {a:1,b:2}, {a:1,b:2,c:3} )
     ```
 + <a name="test.them"></a> `test.them( values )` - checks for non-false all values in an `values`.
     
-    Is similar to `test.it( value )` but check for non-false more then 1 values, but they must be contained in `values` array.
+    Is similar to [`test.it( value )`](API#wiki-test.it-nonfalse) but check for non-false more then 1 values, but they must be contained in `values` array.
     ```javascript
 // Next tests will pass
 test.them( [1,'text',true,window,alert] )
@@ -123,7 +124,7 @@ test.them( [1,2], 2 )
     ```
 + <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
     
-    Uses `test.typeof()` function - more powerful then common `typeof()`. It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
+    Uses [`test.typeof()`](API#wiki-test.typeof) function - more powerful then common `typeof()`. It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
 
     There no matter case of type name. Feel free to use 'String' or 'string' or 'StRiNg' etc.
     ```javascript
@@ -146,7 +147,7 @@ test.type( 1, 'number', 3 )
     ```
 + <a name="test.types"></a> `test.types( values [, type] )` - checks the equality between types of all values in `values`. If `type` defined - types of values will be compared with it.
 
-    Is similar to `test.type( value, type )` but check types more then 1 values, but they must be contained in `values` array.
+    Is similar to [`test.type( value, type )`](API#wiki-test.type) but check types more then 1 values, but they must be contained in `values` array.
     ```javascript
 // Next tests will pass
 test.types( [1,2,3,new Number()] )
@@ -198,6 +199,42 @@ test.group('first group',function(){
 });
     ```
 + <a name="test.group-link"></a> `test.group( name )` - return link to group
+    
+    Provide transit to next-level group
+    ```javascript
+// will make group with group in it
+test.group('first group',function(){
+    // ... here goes first tests
+    test.group('group in first group',function(){
+        // ... here goes second tests
+    });
+    // ... here goes third tests
+});
+
+// add tests to group 'group in first group'
+test.group('first group').group('group in first group',function(){
+    // ... here goes fourth tests
+});
+    ```
+    Code above is similar to:
+    ```javascript
+// will make group with group in it
+test.group('first group',function(){
+    // ... here goes first tests
+    test.group('group in first group',function(){
+        // ... here goes second tests
+        // ... here goes fourth tests
+    });
+    // ... here goes third tests
+});
+    ```
+Groups throw error if recieved 0 or more then 2 arguments:
+```javascript
+test.group( );
+test.group('wrong group',function(){
+    test.it(true); 
+},3);
+```
 
 ###Attributes:
 + <a name="test.root"></a> `test.root` - return zero-level group.
