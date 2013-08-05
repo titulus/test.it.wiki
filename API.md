@@ -102,7 +102,22 @@ test.it( '10', 10 )
 test.it( [1,2,3], [3,2,1] )
 test.it( {a:1,b:2}, {a:1,b:2,c:3} )
     ```
-+ <a name="test.them"></a> `test.them( values )` - checks the equality among all values in an `values`.
++ <a name="test.them"></a> `test.them( values )` - checks for non-false all values in an `values`.
+    
+    Is similar to `test.it( value )` but check for non-false more then 1 values, but they must be contained in `values` array.
+    ```javascript
+// Next tests will pass
+test.them( [1,'text',true,window,alert] )
+
+// Next tests will fail
+test.them( [1,'text',true,window,alert,false] )
+
+// Next line will return error
+test.them( )
+test.them( 1 )
+test.them( 1, 2 )
+test.them( [1,2], 2 )
+    ```
 + <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
 + <a name="test.types"></a> `test.types( values [, type] )` - checks the equality among the types of all values in `values`.
 
