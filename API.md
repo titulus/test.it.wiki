@@ -8,6 +8,11 @@
       + [`test.them( values )`](//github.com/titulus/testit/wiki/API#wiki-test.them)
       + [`test.type( value, type )`](//github.com/titulus/testit/wiki/API#wiki-test.type)
       + [`test.types( values [, type] )`](//github.com/titulus/testit/wiki/API#wiki-test.types)
+    * [groups](//github.com/titulus/testit/wiki/API#groups):
+      + [`test.group( name, function(){ ... } )`](//github.com/titulus/testit/wiki/API#wiki-test.group-new)
+      + [`test.group( name )`](//github.com/titulus/testit/wiki/API#wiki-test.group-link)
+  * [Attributes](//github.com/titulus/testit/wiki/API#attributes)
+    + [`test.root`](//github.com/titulus/testit/wiki/API#wiki-test.root)
 
 
 ##Basic properties
@@ -29,18 +34,18 @@ test.done(); // outputs result
 
 
 ####tests
-+ <a name="test.it-nonfalse"></a>`test.it( value )` - checks `value` for non-false value.
-+ <a name="test.it-equality"></a>`test.it( value1, value2 )` - checks the equality between `value1` & `value2`.
-+ <a name="test.them"></a>`test.them( values )` - checks the equality among all values in an `values`.
-+ <a name="test.type"></a>`test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
-+ <a name="test.types"></a>`test.types( values [, type] )` - checks the equality among the types of all values in `values`.
++ <a name="test.it-nonfalse"></a> `test.it( value )` - checks `value` for non-false value.
++ <a name="test.it-equality"></a> `test.it( value1, value2 )` - checks the equality between `value1` & `value2`.
++ <a name="test.them"></a> `test.them( values )` - checks the equality among all values in an `values`.
++ <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
++ <a name="test.types"></a> `test.types( values [, type] )` - checks the equality among the types of all values in `values`.
 
-[groups](//github.com/titulus/testit/wiki/api#groups):
-+ [`test.group( name, function(){ ... } )`](//github.com/titulus/testit/wiki/api#test.group-new) - make new group
-+ [`test.group( name )`](//github.com/titulus/testit/wiki/api#test.group-link) - return link to group
+###groups
++ <a name="test.group-new"></a> `test.group( name, function(){ ... } )` - make new group
++ <a name="test.group-link"></a> `test.group( name )` - return link to group
 
-### <a name="Attributes"></a> Attributes:
-+ [`test.root`](//github.com/titulus/testit/wiki/api#test.root) - return zero-level group.
+###Attributes:
++ <a name="test.root"></a> `test.root` - return zero-level group.
 
 ##[Chaining](//github.com/titulus/testit/wiki/api#chaining)
 [Chain-openers](//github.com/titulus/testit/wiki/api#chain-openers) - test and groups.
