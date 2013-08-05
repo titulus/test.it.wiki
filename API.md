@@ -1,16 +1,16 @@
 ##Contents
 * [Basic properties](//github.com/titulus/testit/wiki/API#basic-properties)
   * [Methods](//github.com/titulus/testit/wiki/API#methods)
-    + [`test.done()`](//github.com/titulus/testit/wiki/API#wiki-test.done)
-    * [tests](//github.com/titulus/testit/wiki/API#tests):
-      + [`test.it( value )`](//github.com/titulus/testit/wiki/API#wiki-test.it-nonfalse)
-      + [`test.it( value1, value2 )`](//github.com/titulus/testit/wiki/API#wiki-test.it-equality)
-      + [`test.them( values )`](//github.com/titulus/testit/wiki/API#wiki-test.them)
-      + [`test.type( value, type )`](//github.com/titulus/testit/wiki/API#wiki-test.type)
-      + [`test.types( values [, type] )`](//github.com/titulus/testit/wiki/API#wiki-test.types)
-    * [groups](//github.com/titulus/testit/wiki/API#groups):
-      + [`test.group( name, function(){ ... } )`](//github.com/titulus/testit/wiki/API#wiki-test.group-new)
-      + [`test.group( name )`](//github.com/titulus/testit/wiki/API#wiki-test.group-link)
+      + [`test.done()`](//github.com/titulus/testit/wiki/API#wiki-test.done)
+      * [tests](//github.com/titulus/testit/wiki/API#tests):
+        + [`test.it( value )`](//github.com/titulus/testit/wiki/API#wiki-test.it-nonfalse)
+        + [`test.it( value1, value2 )`](//github.com/titulus/testit/wiki/API#wiki-test.it-equality)
+        + [`test.them( values )`](//github.com/titulus/testit/wiki/API#wiki-test.them)
+        + [`test.type( value, type )`](//github.com/titulus/testit/wiki/API#wiki-test.type)
+        + [`test.types( values [, type] )`](//github.com/titulus/testit/wiki/API#wiki-test.types)
+      * [groups](//github.com/titulus/testit/wiki/API#groups):
+        + [`test.group( name, function(){ ... } )`](//github.com/titulus/testit/wiki/API#wiki-test.group-new)
+        + [`test.group( name )`](//github.com/titulus/testit/wiki/API#wiki-test.group-link)
   * [Attributes](//github.com/titulus/testit/wiki/API#attributes)
     + [`test.root`](//github.com/titulus/testit/wiki/API#wiki-test.root)
 * [Chaining](//github.com/titulus/testit/wiki/API#chaining)
