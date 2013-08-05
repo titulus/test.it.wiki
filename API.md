@@ -41,8 +41,67 @@ test.done(); // outputs result
 
 
 ####tests
+Tests is basic functional of *test.it* framework.
+
+They all:
++ check some received value or values;
++ can receive exact number of arguments *(return an error instead of the value if not)*;
++ add their result in the [current level stack](//github.com/titulus/testit/wiki/API#groups).
+
+There are list of all availible tests (v.1.0.0):
 + <a name="test.it-nonfalse"></a> `test.it( value )` - checks `value` for non-false value.
+    
+    Simplify it looks like:
+        ```javascript
+        if ( value ) {return 'pass'} else {return 'fail'}
+        ```
+    So every `value` which will pass `if` test - will pass `test.it( value )`.
+        ```javascript
+// Next tests will pass
+test.it( 1 );
+test.it( 'text' );
+test.it( true );
+test.it( window );
+test.it( alert );
+test.it( 2+2 === 4 );
+var a = 10;
+test.it( a > 5 );
+
+// Next tests will fail
+test.it( 0 );
+test.it( '' );
+test.it( false );
+test.it( 2+2 === 5 );
+var a = 3;
+test.it( a > 5 );
+test.it( null );
+test.it( NaN );
+
+// Next line will return error
+test.it( );
+test.it( 1, 2, 3 );
+
+// Next line will throw the ReferenceError and will not be executed
+test.it( myNotDefinedVariable );
+test.it( myNotDefinedFunction() );
+        ```
 + <a name="test.it-equality"></a> `test.it( value1, value2 )` - checks the equality between `value1` & `value2`.
+    
+    There are not simply `value1 == value2`. But used `deepCompare()` function from [here](http://stackoverflow.com/a/1144249/1771942). It can compare any type of values, but obviously they must be of the same type.
+    ```javascript
+// Next tests will pass
+test.it( 5, 5 )
+test.it( 'text', 'text' )
+test.it( [1,2,3], [1,2,3] )
+test.it( {a:1,b:2}, {a:1,b:2} )
+
+// Next tests will fail
+test.it( 5, 1 )
+test.it( 'text', 'line' )
+test.it( '10', 10 )
+test.it( [1,2,3], [3,2,1] )
+test.it( {a:1,b:2}, {a:1,b:2,c:3} )
+    ```
 + <a name="test.them"></a> `test.them( values )` - checks the equality among all values in an `values`.
 + <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
 + <a name="test.types"></a> `test.types( values [, type] )` - checks the equality among the types of all values in `values`.
