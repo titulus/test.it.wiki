@@ -285,10 +285,22 @@ chainOpener()
     If there are more then one `.comment( text )` in chain - only last will be used.
     ```javascript
 test.group('first group',function(){
-    test.it(true) .comment('test with true argument');
+    test.it(true).comment('test with true argument');
 }).comment('group with only one test');
     ```
-+ <a name=".callback"></a> `.callback( function(){ /* funcIfpass */}[, function(){ /* funcIffail */}[, function(){ /* funcIferror */}]])` - will execute funcIfpass if test/group pass, funcIffail if it failed, funcIferror if it cause error.
++ <a name=".callback"></a> `.callback( function(){ /* funcIfpass */}[, function(){ /* funcIffail */}[, function(){ /* funcIferror */}]])` - will execute `funcIfpass` if test/group pass, `funcIffail` if it failed, `funcIferror` if it cause error.
+    
+    `funcIffail` and `funcIferror` are not required.
+    ```javascript
+// will cause two alerts: 'test pass' - first, and 'group pass' - after
+test.group('first group',function(){
+    test.it(true).callback(function(){alert('test pass')}
+                          ,function(){alert('test fail')}
+                          ,function(){alert('test error')});
+}).callback(function(){alert('group pass')}
+           ,function(){alert('group fail')}
+           ,function(){alert('group error')});
+    ```
 
 ###Chain-closers
 + <a name=".result"></a> `.result()` - return result of test/group
