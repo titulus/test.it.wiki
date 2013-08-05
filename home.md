@@ -1,4 +1,4 @@
-##[properties](//github.com/titulus/testit/wiki/api)
+##[Properties](//github.com/titulus/testit/wiki/api)
 Methods:
 + [done](//github.com/titulus/testit/wiki/result) - `test.done()`.
 + [tests](//github.com/titulus/testit/wiki/tests) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`.
