@@ -2,9 +2,9 @@
 + [done](//github.com/titulus/testit/wiki/result) - `test.done()`.
 + [tests](//github.com/titulus/testit/wiki/tests) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`.
 + [groups](//github.com/titulus/testit/wiki/groups)- `test.group( name [, function(){ ... }] )`.
-+ [root](//github.com/titulus/testit/wiki/root) - `test.root`
++ [root](//github.com/titulus/testit/wiki/root) - `test.root`.
 + [features](//github.com/titulus/testit/wiki/features) - `test.typeof( entity )`, `test.trace()`.
-Attributes:
+
 
 
 ##[Chaining](//github.com/titulus/testit/wiki/chaining)
