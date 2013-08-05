@@ -13,7 +13,14 @@
       + [`test.group( name )`](//github.com/titulus/testit/wiki/API#wiki-test.group-link)
   * [Attributes](//github.com/titulus/testit/wiki/API#attributes)
     + [`test.root`](//github.com/titulus/testit/wiki/API#wiki-test.root)
-
+* [Chaining](//github.com/titulus/testit/wiki/API#chaining)
+  + [Chain-openers](//github.com/titulus/testit/wiki/API#chain-openers)
+  * [Chain-links](//github.com/titulus/testit/wiki/API#chain-links)
+    + [`.comment( text )`](//github.com/titulus/testit/wiki/API#wiki-.comment)
+    + [`.callback( funcIfpass [, funcIffail [, funcIferror]])`](//github.com/titulus/testit/wiki/API#wiki-.callback)
+  * [Chain-closers](//github.com/titulus/testit/wiki/API#chain-closers)
+    + [`.result()`](//github.com/titulus/testit/wiki/API#wiki-.result)
+    + [`.arguments()`](//github.com/titulus/testit/wiki/API#wiki-.arguments)
 
 ##Basic properties
 Basic API availible through `test` object
@@ -47,13 +54,13 @@ test.done(); // outputs result
 ###Attributes:
 + <a name="test.root"></a> `test.root` - return zero-level group.
 
-##[Chaining](//github.com/titulus/testit/wiki/api#chaining)
-[Chain-openers](//github.com/titulus/testit/wiki/api#chain-openers) - test and groups.
+##Chaining
+###Chain-openers - test and groups.
 
-[Chain-links](//github.com/titulus/testit/wiki/api#chain-links)
-+ [`.comment( text )`](//github.com/titulus/testit/wiki/api#.comment) - add comment to previous test/group
-+ [`.callback( funcIfpass [, funcIffail [, funcIferror]])`](//github.com/titulus/testit/wiki/api#.callback) - 
+###Chain-links
++ <a name=".comment"></a> `.comment( text )` - add comment to test/group
++ <a name=".callback"></a> `.callback( funcIfpass [, funcIffail [, funcIferror]])` - will execute funcIfpass() if test/group pass, funcIffail() if it failed, funcIferror() if it cause error.
 
-[Chain-closers](//github.com/titulus/testit/wiki/api#chain-closers)
-+ [`.result()`](//github.com/titulus/testit/wiki/api#.result)
-+ [`.arguments()`](//github.com/titulus/testit/wiki/api#.arguments)
+###Chain-closers
++ <a name=".result"></a> `.result()` - return result of test/group
++ <a name=".arguments"></a> `.arguments()` - return single argument or array of arguments from test **(not from group!)**
