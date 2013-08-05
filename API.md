@@ -265,7 +265,7 @@ test.group('non existing group')
 
 
 ##Chaining
-Chain - set of functions, starts from Chain-opener, continue by Chain-links and ended with Chain-closers.
+Chain - set of functions, starts from Chain-opener, continue by Chain-links *(there is no limit on the number)* and ended with Chain-closer.
 ```javascript
 chainOpener().chainLink().chainLink().chainCloser();
 // or
@@ -303,9 +303,47 @@ test.group('first group',function(){
     ```
 
 ###Chain-closers
+They all return something. So it makes sense to assign chain with closer to some variable, or use it like argument in some function.
 + <a name=".result"></a> `.result()` - return result of test/group
+    
+    Returned value has `boolean` type.
+    + `true` - if test had pass
+    + `false` - otherwise
+    ```javascript
+// will cause two alerts: 'test true' - first, and 'group true' - after
+alert('group '+test.group('first group',function(){
+    alert('test '+test.it(true).result());
+}).result());
+    ```
 + <a name=".arguments"></a> `.arguments()` - return single argument or array of arguments from test **(not from group!)**
+    
+    This is only Chain-closer that can't be used in chains started from `test.group`, because groups are not saves their arguments in arguments array.
+    ```javascript
+// will cause alert: 'test true'
+alert('test '+test.it(true).arguments());
 
+// even if test cause error, there will be allert: 'test 1,2,3'
+alert('test '+test.it(1,2,3).arguments());
+    ```
+
+So you can use chains like this:
+```javascript
+test.it('single')
+    .comment('test a simple string')
+    .callback(function(){alert('test has been passed')})
+    .result() // -> true
+test.it('first','second')
+    .comment('test two string')
+    .result() // -> false
+
+test.it('single')
+    .comment('test a simple string')
+    .arguments() // -> 'single'
+test.it('first','second')
+    .comment('test two string')
+    .callback(null, function(){alert('test has been failed')})
+    .arguments() // -> ['first','second']
+```
 
 ##features
 + <a name="test.typeof"></a> `test.typeof( value )` - determines the type of `value`.
