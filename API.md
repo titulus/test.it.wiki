@@ -241,6 +241,8 @@ test.group('non existing group')
 ###Attributes:
 + <a name="test.root"></a> `test.root` - return zero-level group.
   
+  All result will get in it. Any type of output bases on it.
+
   Empty root has structure:
   ```javascript
 {
@@ -262,14 +264,29 @@ test.group('non existing group')
     When any test/group get into any stack, `result` counters and `status` of current and all previous levels (till `root`) are updates. But counters of `result` mean number of test/groups in current level only.
 
 
-
-
 ##Chaining
-###Chain-openers - test and groups.
+Chain - set of functions, starts from Chain-opener, continue by Chain-links and ended with Chain-closers.
+```javascript
+chainOpener().chainLink().chainLink().chainCloser();
+// or
+chainOpener()
+  .chainLink()
+  .chainLink()
+  .chainCloser();
+```
+
+###Chain-openers - [test](API#test) and [groups](API#groups).
 
 ###Chain-links
 + <a name=".comment"></a> `.comment( text )` - add comment to test/group
-+ <a name=".callback"></a> `.callback( funcIfpass [, funcIffail [, funcIferror]])` - will execute funcIfpass() if test/group pass, funcIffail() if it failed, funcIferror() if it cause error.
+    
+    If there are more then one `.comment( text )` in chain - only last will be used.
+    ```javascript
+test.group('first group',function(){
+    test.it(true) .comment('test with true argument');
+}).comment('group with only one test');
+    ```
++ <a name=".callback"></a> `.callback( function(){ /* funcIfpass */}[, function(){ /* funcIffail */}[, function(){ /* funcIferror */}]])` - will execute funcIfpass if test/group pass, funcIffail if it failed, funcIferror if it cause error.
 
 ###Chain-closers
 + <a name=".result"></a> `.result()` - return result of test/group
