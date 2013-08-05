@@ -1,7 +1,7 @@
 ##Contents
 * [Basic properties](//github.com/titulus/testit/wiki/API#basic-properties)
   * [Methods](//github.com/titulus/testit/wiki/API#methods)
-    + [`test.done()`](//github.com/titulus/testit/wiki/API#test.done) - print 
+    + [`test.done()`](//github.com/titulus/testit/wiki/API#wiki-test.done) - print 
 
 ##Basic properties
 Basic API availible through `test` object
