@@ -1,12 +1,12 @@
 ##Contents
-* [Basic properties](//github.com/titulus/testit/wiki/api#basic-properties)
-  * [Methods](//github.com/titulus/testit/wiki/api#methods)
-    + [`test.done()`](//github.com/titulus/testit/wiki/api#test.done) - print 
+* [Basic properties](//github.com/titulus/testit/wiki/API#basic-properties)
+  * [Methods](//github.com/titulus/testit/wiki/API#methods)
+    + [`test.done()`](//github.com/titulus/testit/wiki/API#test.done) - print 
 
 ##Basic properties
 Basic API availible through `test` object
 ###Methods:
-+ <a name="Attributes"></a> `test.done()` - print result
++ <a name="test.done"></a> `test.done()` - print result
 
 [tests](//github.com/titulus/testit/wiki/api#tests):
 + [`test.it( value )`](//github.com/titulus/testit/wiki/api#test.it-nonfalse) - checks `value` for non-false value.
