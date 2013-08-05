@@ -6,8 +6,9 @@
 ##Basic properties
 Basic API availible through `test` object
 ###Methods:
-+ <a name="test.done"></a> `test.done()` - outputs the result to the console
-This method must be a last line of code in your tests.
++ <a name="test.done"></a> `test.done()` - outputs the result to the console.
+
+This method **must be** a last line of code in your tests.
 
 example:
 ```javascript
@@ -17,6 +18,7 @@ test.it(a+b === 3);
 
 test.done(); // outputs result
 ```
+![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
 
 
 [tests](//github.com/titulus/testit/wiki/api#tests):
