@@ -1,6 +1,6 @@
 ##Contents
-* [Basic properties](//github.com/titulus/testit/wiki/api#wiki-Basic properties)
-  * [Methods](//github.com/titulus/testit/wiki/api#wiki-Methods)
+* [Basic properties](//github.com/titulus/testit/wiki/api#basic-properties)
+  * [Methods](//github.com/titulus/testit/wiki/api#methods)
     + [`test.done()`](//github.com/titulus/testit/wiki/api#test.done) - print 
 
 ##Basic properties
