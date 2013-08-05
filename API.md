@@ -328,12 +328,12 @@ alert('test '+test.it(1,2,3).arguments());
 
 So you can use chains like this:
 ```javascript
-test.it('single')
-    .comment('test a simple string')
+test.group('first group',function(){test.it('single')})
+    .comment('group with simple test')
     .callback(function(){alert('test has been passed')})
     .result() // -> true
-test.it('first','second')
-    .comment('test two string')
+test.group('second group',function(){test.it('first','second')})
+    .comment('group with test equalence')
     .result() // -> false
 
 test.it('single')
@@ -346,5 +346,32 @@ test.it('first','second')
 ```
 
 ##features
-+ <a name="test.typeof"></a> `test.typeof( value )` - determines the type of `value`.
+They are not produce any tests or tests manipulations. There are some usefull fuctions, which are used in core of `test.it` framework.
++ <a name="test.typeof"></a> `test.typeof( value )` - determines and return the type of `value`.
+    
+    It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
+    ```javascript
+test.typeof(1); // -> Number
+test.typeof(NaN); // -> NaN
+test.typeof(Infinity); // -> Number
+test.typeof('text'); // -> String
+test.typeof(window); // -> Window
+test.typeof(null); // -> null
+test.typeof(document); // -> HTML
+    ```
 + <a name="test.trace"></a> `test.trace()` - return list *(joined by "\n")* of lines in your code that have been performed to call the current line.
+    
+    It is not true `trace()` because result are filtered from any lines in core of `test.it` framework
+    ```javascript
+(function firstFunction(){
+    (function secondFunction(){
+        console.log(test.trace());
+    })()
+})()
+    ```
+    Code above will put in console *Chrome*:
+    ```
+secondFunction (http://path/to/script.js:3:26)
+firstFunction (http://path/to/script.js:4:7)
+http://path/to/script.js:5:3
+    ```
