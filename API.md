@@ -1,29 +1,29 @@
 ##Contents
-* [Basic properties](#basic-properties)
-  * [Methods](#methods)
-      + [`test.done()`](#wiki-test.done)
-      * [tests](#tests):
-          + [`test.it( value )`](#wiki-test.it-nonfalse)
-          + [`test.it( value1, value2 )`](#wiki-test.it-equality)
-          + [`test.them( values )`](#wiki-test.them)
-          + [`test.type( value, type )`](#wiki-test.type)
-          + [`test.types( values [, type] )`](#wiki-test.types)
-      * [groups](#groups):
-          + [`test.group( name, function(){ ... } )`](#wiki-test.group-new)
-          + [`test.group( name )`](#wiki-test.group-link)
-  * [Attributes](#attributes)
-      + [`test.root`](#wiki-test.root)
-* [Chaining](#chaining)
-  + [Chain-openers](#chain-openers)
-  * [Chain-links](#chain-links)
-      + [`.comment( text )`](#wiki-.comment)
-      + [`.callback( funcIfpass [, funcIffail [, funcIferror]])`](#wiki-.callback)
-  * [Chain-closers](#chain-closers)
-      + [`.result()`](#wiki-.result)
-      + [`.arguments()`](#wiki-.arguments)
-* [features](#features):
-  + [`test.typeof( value )`](#wiki-test.typeof)
-  + [`test.trace()`](#wiki-test.trace)
+* [Basic properties](API#basic-properties)
+  * [Methods](API#methods)
+      + [`test.done()`](API#wiki-test.done)
+      * [tests](API#tests):
+          + [`test.it( value )`](API#wiki-test.it-nonfalse)
+          + [`test.it( value1, value2 )`](API#wiki-test.it-equality)
+          + [`test.them( values )`](API#wiki-test.them)
+          + [`test.type( value, type )`](API#wiki-test.type)
+          + [`test.types( values [, type] )`](API#wiki-test.types)
+      * [groups](API#groups):
+          + [`test.group( name, function(){ ... } )`](API#wiki-test.group-new)
+          + [`test.group( name )`](API#wiki-test.group-link)
+  * [Attributes](API#attributes)
+      + [`test.root`](API#wiki-test.root)
+* [Chaining](API#chaining)
+  + [Chain-openers](API#chain-openers)
+  * [Chain-links](API#chain-links)
+      + [`.comment( text )`](API#wiki-.comment)
+      + [`.callback( funcIfpass [, funcIffail [, funcIferror]])`](API#wiki-.callback)
+  * [Chain-closers](API#chain-closers)
+      + [`.result()`](API#wiki-.result)
+      + [`.arguments()`](API#wiki-.arguments)
+* [features](API#features):
+  + [`test.typeof( value )`](API#wiki-test.typeof)
+  + [`test.trace()`](API#wiki-test.trace)
 
 ##Basic properties
 Basic API availible through `test` object
