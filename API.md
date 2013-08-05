@@ -119,6 +119,13 @@ test.them( 1, 2 )
 test.them( [1,2], 2 )
     ```
 + <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
+    
+    Uses `test.typeof()` function - more powerfull then common `typeof()`. It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
+
+    There no matter Case of type name. Feel free to use 'String' or 'string' or 'StRiNg' etc.
+    ```javascript
+
+    ```
 + <a name="test.types"></a> `test.types( values [, type] )` - checks the equality among the types of all values in `values`.
 
 ###groups
