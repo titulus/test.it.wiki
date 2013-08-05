@@ -1,12 +1,23 @@
 ##Contents
 * [Basic properties](//github.com/titulus/testit/wiki/API#basic-properties)
   * [Methods](//github.com/titulus/testit/wiki/API#methods)
-    + [`test.done()`](//github.com/titulus/testit/wiki/API#wiki-test.done) - print 
+    + [`test.done()`](//github.com/titulus/testit/wiki/API#wiki-test.done)
 
 ##Basic properties
 Basic API availible through `test` object
 ###Methods:
-+ <a name="test.done"></a> `test.done()` - print result
++ <a name="test.done"></a> `test.done()` - outputs the result to the console
+This method must be a last line of code in your tests.
+
+example:
+```javascript
+var a = 1;
+var b = 2;
+test.it(a+b === 3);
+
+test.done(); // outputs result
+```
+
 
 [tests](//github.com/titulus/testit/wiki/api#tests):
 + [`test.it( value )`](//github.com/titulus/testit/wiki/api#test.it-nonfalse) - checks `value` for non-false value.
