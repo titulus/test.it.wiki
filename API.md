@@ -40,8 +40,7 @@ Basic API availible through `test` object
 
     test.done(); // outputs result
     ```
-
-![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
+    ![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
 
 
 ####tests
@@ -198,7 +197,7 @@ test.group('first group',function(){
     // ... here goes fourth tests
 });
     ```
-+ <a name="test.group-link"></a> `test.group( name )` - return link to group
++ <a name="test.group-link"></a> `test.group( name )` - return `test` object - to provide chaining, with link to group by it's name - to provide nesting.
     
     Provide transit to next-level group
     ```javascript
@@ -228,16 +227,42 @@ test.group('first group',function(){
     // ... here goes third tests
 });
     ```
-Groups throw error if recieved 0 or more then 2 arguments:
+More about groups [nesting](./Nesting).
+
+Groups throw error if recieved 0 or more then 2 arguments, or if there are 1 arguments, with non existing name:
 ```javascript
 test.group( );
 test.group('wrong group',function(){
     test.it(true); 
 },3);
+test.group('non existing group')
 ```
 
 ###Attributes:
 + <a name="test.root"></a> `test.root` - return zero-level group.
+  
+  Empty root has structure:
+  ```javascript
+{
+    type: "group",
+    name: "root",
+    status: undefined,
+    time: 0,
+    result: {
+        pass: 0,
+        fail: 0,
+        error: 0,
+        total: 0
+    },
+    stack: []
+}
+    ```
+    Every test located outside groups and first-level groups will get into `root.stack`.
+
+    When any test/group get into any stack, `result` counters and `status` of current and all previous levels (till `root`) are updates. But counters of `result` mean number of test/groups in current level only.
+
+
+
 
 ##Chaining
 ###Chain-openers - test and groups.
