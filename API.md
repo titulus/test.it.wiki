@@ -150,7 +150,7 @@ test.them( [1,2], 2 )
     ```
 + <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
     
-    Uses [`test.typeof()`](API#wiki-test.typeof) function - more powerful then common `typeof()`. It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
+    Uses [`test.typeof()`](API#wiki-test.typeof) function - more powerful then common `typeof()`. It recognizes `Array`, `Boolean`, `Date`, `Error` (`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `UriError`), `Function`, `NaN` & `Number`, `Object`, `RegExp`, `String`, `Window`, `HTML`, `NodeList`.
 
     There no matter case of type name. Feel free to use 'String' or 'string' or 'StRiNg' etc.
     ```javascript
@@ -411,7 +411,7 @@ test.it('first','second')
 They are not produce any tests or tests manipulations. There are some usefull fuctions, which are used in core of `test.it` framework.
 + <a name="test.typeof"></a> `test.typeof( value )` - determines and return the type of `value`.
     
-    It recognizes `array`, `boolean`, `date`, `error` (`evalerror`, `rangeerror`, `referenceerror`, `syntaxerror`, `typeerror`, `urierror`), `function`, `nan` & `number`, `object`, `regexp`, `string`, `window`, `dom`, `nodelist`.
+    It recognizes `Array`, `Boolean`, `Date`, `Error` (`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `UriError`), `Function`, `NaN` & `Number`, `Object`, `RegExp`, `String`, `Window`, `HTML`, `NodeList`.
     ```javascript
 test.typeof(1); // -> Number
 test.typeof(NaN); // -> NaN
