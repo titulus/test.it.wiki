@@ -54,14 +54,26 @@ They all:
 + can be `passed`, `failed` and ended with `error`
 
 In output every test looks like:
-![tests](http://habrastorage.org/storage2/9d6/261/649/9d6261649b0d302f373a8a172caa91f3.png)
-**status**: comment
-    description/error
-    arguments array
-    
-    where
-    `status` - display result of test (`passed`, `failed` or `error`)
 
+![tests](http://habrastorage.org/storage2/9d6/261/649/9d6261649b0d302f373a8a172caa91f3.png)
+
+First line consist 
++ `status` - display result of test (`passed`, `failed` or `error`);
++ `comment` - user-defined text
+
+Second line may to consist:
++ `description` - text which describe test type and result
++ `error` - some type of error, signifying that arguments in test is incorrect
+    Error displays:
+    + `type` - type of error:
+        + `RangeError` - there are more or less arguments than expected
+        + `TypeError` - type of one ore more arguments is incorrect
+    + `message` - describe error more understandable
+    + `trace` - result of [`test.trace()`](API#wiki-test.trace)
+    + `error object` - real error if you need mode details
+
+Last line consist:
++ `arguments` - array of recieved arguments.
 
 There are list of all availible tests (v.1.0.0):
 + <a name="test.it-nonfalse"></a> `test.it( value )` - checks `value` for non-false value.
