@@ -110,6 +110,9 @@ test.group('Family tests',function(){
 test.done()
 ```
 In Chrome Dev console it looks like:
+
 ![chorme result](http://habrastorage.org/storage2/e24/ae4/47d/e24ae447d481a661c611bb6db1a2b418.png)
+
 After expand all pass tests:
+
 ![chrome result expanded](http://habrastorage.org/storage2/ac8/0c7/c70/ac80c7c70ad93fe3509320e729db909a.png)
