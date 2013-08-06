@@ -36,6 +36,6 @@ test.group('first group',function(){
 test.group('first group').group('second group',function(){ ... });
 ```
 
-##[etc](//github.com/titulus/testit/wiki/etc#install)
+##[etc](//github.com/titulus/testit/wiki/etc)
 + [Install](//github.com/titulus/testit/wiki/etc#install)
-+ [example](//github.com/titulus/testit/wiki/etc#example)
++ [Example](//github.com/titulus/testit/wiki/etc#example)
