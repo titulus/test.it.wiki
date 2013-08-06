@@ -50,8 +50,8 @@ Tests is basic functional of *test.it* framework.
 They all:
 + check some received value or values;
 + can receive exact number of arguments *(return an error instead of the value if not)*;
-+ add their result in the [current level stack](API#groups).
 + can be `passed`, `failed` and ended with `error`
++ add their result in the [current level stack](API#nesting).
 
 In output every test looks like:
 
@@ -64,6 +64,7 @@ First line consist
 Second line may to consist:
 + `description` - text which describe test type and result
 + `error` - some type of error, signifying that arguments in test is incorrect
+    
     Error displays:
     + `type` - type of error:
         + `RangeError` - there are more or less arguments than expected
@@ -75,7 +76,7 @@ Second line may to consist:
 Last line consist:
 + `arguments` - array of recieved arguments.
 
-There are list of all availible tests (v.1.0.0):
+#####There are list of all availible tests (v.1.0.0):
 + <a name="test.it-nonfalse"></a> `test.it( value )` - checks `value` for non-false value.
     
     Simplify it looks like:
@@ -191,6 +192,25 @@ test.types( [1,2], 'number', 3 )
     ```
 ###groups
 Groups are extrimly useful tool, which allows multi-level combining tests.
+
+Like tests, they are:
++ can be `passed`, `failed` and ended with `error` - it depeds on worth result in their stack
++ add their result in the [current level stack](API#nesting).
+
+In output groups looks like:
+
+![groups](http://habrastorage.org/storage2/7f5/cc8/cc8/7f5cc8cc8a0e7d8a204baa421c34221e.png)
+
+First line:
++ `name` - user defined name of the group.
++ `status` - can be `passed`, `failed` or `error`.
++ `counters` - numbers separated by `/` signifiers number of passed, failed and error tests/groups.
++ `time` - time in miliseconds spended on code in this group.
++ `comment` - user defined text.
+
+Second and other lines - represent stack of this group, it ma consist another groups and tests.
+
+####There are two ways to use `test.group`
 + <a name="test.group-new"></a> `test.group( name, function(){ ... } )` - made new group.
     
     If group already exist, extend it.
