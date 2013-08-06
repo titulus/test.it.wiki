@@ -51,6 +51,17 @@ They all:
 + check some received value or values;
 + can receive exact number of arguments *(return an error instead of the value if not)*;
 + add their result in the [current level stack](API#groups).
++ can be `passed`, `failed` and ended with `error`
+
+In output every test looks like:
+![tests](http://habrastorage.org/storage2/9d6/261/649/9d6261649b0d302f373a8a172caa91f3.png)
+**status**: comment
+    description/error
+    arguments array
+    
+    where
+    `status` - display result of test (`passed`, `failed` or `error`)
+
 
 There are list of all availible tests (v.1.0.0):
 + <a name="test.it-nonfalse"></a> `test.it( value )` - checks `value` for non-false value.
@@ -243,14 +254,14 @@ test.group('first group',function(){
 });
     ```
 
-Groups throw error if recieved 0 or more then 2 arguments, or if there are 1 arguments, with non existing name:
-```javascript
-test.group( );
-test.group('wrong group',function(){
-    test.it(true); 
-},3);
-test.group('non existing group')
-```
+    Groups throw error if recieved 0 or more then 2 arguments, or if there are 1 arguments, with non existing name:
+    ```javascript
+    test.group( );
+    test.group('wrong group',function(){
+        test.it(true); 
+    },3);
+    test.group('non existing group')
+    ```
 
 ###Attributes:
 + <a name="test.root"></a> `test.root` - return zero-level group.
