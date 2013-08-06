@@ -190,6 +190,7 @@ test.types( 1, 'number' )
 test.types( [1,2], 'myType' )
 test.types( [1,2], 'number', 3 )
     ```
+
 ###groups
 Groups are extrimly useful tool, which allows multi-level combining tests.
 
