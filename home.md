@@ -1,16 +1,16 @@
 ##[Properties](//github.com/titulus/testit/wiki/API)
 + [tests](//github.com/titulus/testit/wiki/API#tests) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`.
 + [groups](//github.com/titulus/testit/wiki/API#groups)- `test.group( name [, function(){ ... }] )`.
-+ [done](//github.com/titulus/testit/wiki/result) - `test.done()`.
++ [done](//github.com/titulus/testit/wiki/API#wiki-test.done) - `test.done()`.
 + [root](//github.com/titulus/testit/wiki/API#wiki-test.root) - `test.root`.
 + [features](//github.com/titulus/testit/wiki/API#features) - `test.typeof( entity )`, `test.trace()`.
 
 
 
-##[Chaining](//github.com/titulus/testit/wiki/chaining)
-+ [Chain-openers](//github.com/titulus/testit/wiki/chaining#openers) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`, `test.group( name [, function(){ ... }] )`
-+ [Chain-links](//github.com/titulus/testit/wiki/chaining#links) -  `.comment( text )` , `.callback( funcIfpass [, funcIffail [, funcIferror]])`
-+ [Chain-closers](//github.com/titulus/testit/wiki/chaining#closers) -  `.result()` , `.arguments()`
+##[Chaining](//github.com/titulus/testit/wiki/API#chaining)
++ [Chain-openers](//github.com/titulus/testit/wiki/API#chain-openers) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`, `test.group( name [, function(){ ... }] )`
++ [Chain-links](//github.com/titulus/testit/wiki/API#chain-links) -  `.comment( text )` , `.callback( funcIfpass [, funcIffail [, funcIferror]])`
++ [Chain-closers](//github.com/titulus/testit/wiki/API#chain-closers) -  `.result()` , `.arguments()`
 
 example
 ```javascript
@@ -23,7 +23,7 @@ test.group('group', function(){ ... })
      .result(); // -> true/false
 ```
 
-##[Nesting](//github.com/titulus/testit/wiki/nesting)
+##[Nesting](//github.com/titulus/testit/wiki/API#nesting)
 example
 ```javascript
 test.group('first group',function(){
