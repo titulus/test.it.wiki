@@ -57,6 +57,8 @@ In output every test looks like:
 
 ![tests](http://habrastorage.org/storage2/9d6/261/649/9d6261649b0d302f373a8a172caa91f3.png)
 
+*Every passed test collapsed by default. In screenshot it uncollapsed to be more representable*
+
 First line consist 
 + `status` - display result of test (`passed`, `failed` or `error`);
 + `comment` - user-defined text
@@ -201,6 +203,8 @@ Like tests, they are:
 In output groups looks like:
 
 ![groups](http://habrastorage.org/storage2/7f5/cc8/cc8/7f5cc8cc8a0e7d8a204baa421c34221e.png)
+
+*Every passed group collapsed by default. In screenshot it uncollapsed to be more representable*
 
 First line:
 + `name` - user defined name of the group.
