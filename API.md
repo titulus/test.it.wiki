@@ -11,6 +11,7 @@
       * [groups](API#groups):
           + [`test.group( name, function(){ ... } )`](API#wiki-test.group-new)
           + [`test.group( name )`](API#wiki-test.group-link)
+          + [Nesting](API#nesting)
   * [Attributes](API#attributes)
       + [`test.root`](API#wiki-test.root)
 * [Chaining](API#chaining)
@@ -169,23 +170,40 @@ test.types( [1,2], 'number', 3 )
 Groups are extrimly useful tool, which allows multi-level combining tests.
 + <a name="test.group-new"></a> `test.group( name, function(){ ... } )` - made new group.
     
-    If group already exist on current level, extend it.
+    If group already exist, extend it.
     ```javascript
-// will make group with group in it
+// will make group 'first group'
 test.group('first group',function(){
     // ... here goes first tests
-    test.group('group in first group',function(){
-        // ... here goes second tests
-    });
-    // ... here goes third tests
 });
 
 // add tests to group 'first group'
 test.group('first group',function(){
-    // ... here goes fourth tests
+    // ... here goes second tests
 });
     ```
     Code above is similar to:
+    ```javascript
+// will make group 'first group'
+test.group('first group',function(){
+    // ... here goes first tests
+    // ... here goes second tests
+});
+    ```
++ <a name="test.group-link"></a> `test.group( name )` - return `test` object - to provide [nesting](API#nesting) and [chaining](API#chaining)
+    
+    Provide transit to next-level group
+    ```javascript
+// will make group
+test.group('first group',function(){
+    // ... here goes first tests
+});
+
+// return link to group 'group in first group'
+test.group('first group')
+    ```
+    ####Nesting
+    `test.group` provide multi-level nesting. `test.group( name, function(){ ... } )` can be nested in another `test.group( name, function(){ ... } )` like this:
     ```javascript
 // will make group with group in it
 test.group('first group',function(){
@@ -194,12 +212,9 @@ test.group('first group',function(){
         // ... here goes second tests
     });
     // ... here goes third tests
-    // ... here goes fourth tests
 });
     ```
-+ <a name="test.group-link"></a> `test.group( name )` - return `test` object - to provide chaining, with link to group by it's name - to provide nesting.
-    
-    Provide transit to next-level group
+    With `test.group( name )` you can use nesting this way
     ```javascript
 // will make group with group in it
 test.group('first group',function(){
@@ -215,7 +230,7 @@ test.group('first group').group('group in first group',function(){
     // ... here goes fourth tests
 });
     ```
-    Code above is similar to:
+    Code above is similar to: 
     ```javascript
 // will make group with group in it
 test.group('first group',function(){
@@ -227,7 +242,6 @@ test.group('first group',function(){
     // ... here goes third tests
 });
     ```
-More about groups [nesting](./Nesting).
 
 Groups throw error if recieved 0 or more then 2 arguments, or if there are 1 arguments, with non existing name:
 ```javascript
