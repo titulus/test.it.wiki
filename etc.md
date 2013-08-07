@@ -8,7 +8,7 @@ to the end of  `<body>` tag. That's it!
 ### Example
 Here are 100 lines of code
 ```javascript
-console.log( // look how do test.typeof() work
+console.log( // look how the test.typeof() works
     test.typeof(1)
    ,test.typeof("text")
    ,test.typeof([1,2,3])
@@ -19,7 +19,7 @@ console.log( // look how do test.typeof() work
    ,test.typeof(window)
    ,test.typeof(/yes it is RegExp/));
 
-(function firstFunction() { // look how do test.trace() work
+(function firstFunction() { // look how the test.trace() works
     (function secondFunction() {
         (function lastFunction() {
             console.log(test.trace());
@@ -27,7 +27,7 @@ console.log( // look how do test.typeof() work
     })();
 })();
 
-var Family = { // Here some complex object
+var Family = { // Here is some complex object
     name: "Desiderio",
     pet: {
         type: "dog",
@@ -53,13 +53,13 @@ test.it(Infinity>Infinity-1).comment("philosophically is not it?"); // with expr
 // check equalence
 test.it(myIQ,"genious").comment("Am I genious?");
 test.it(myIQ,(1+10)*12 - 34 + 5*5*5 - 123).comment("check my IQ to be a normal");
-// try some chain staff
+// try some chain stuff
 if (test.it(Family).comment("Does Family exist? Is it not empty?").result()) {
     console.info("by if: ","Yep! Here it is!");
 } else {
     console.warn("by if: ","ALARM! there is no Family");
 }
-// do it again in better way
+// do it again in a better way
 test.it(Nothing).comment("Does Nothing exist? Is it not empty?").callback(
     function(){console.info("by callback: ","Yep! Here it is!");}
    ,function(){console.warn("by callback: ","ALARM! there is no Nothing");});
@@ -72,28 +72,28 @@ test.group('Family tests',function(){ // let's unite it!
 test.group("Family tests",function(){ // and add some test after
     test.it(Family.pet).comment("Do we have a pet?")
         .callback(function(){
-            // I add test in your test, so you can test while you testing
+            // I added a test in your test, so you can test while you're testing
             test.it(Family.pet,{type:"dog", name:"google"}).comment("Is it a right pet?");
         });
     test.it(Family.house).comment("Do we have a House?")
         .callback(function(){
-            // next test will not be executed
+            // the next test will not be executed
             test.it(Family.pet,{type:"Huge", color:"green"}).comment("Is it a right House?"); 
         });
 });
 test.group("here comes strange tests",function(){
-    // test existance of most important Family properties
+    // test the existence of the most important Family properties
     test.them([Family.pet, Family.members])
         .comment("There must be members with a pet to call it a 'Family'");
     // test types of names
     test.types([Family.pet.name, Family.name],"string")
         .comment("Are names of the string type?");
-    // here some magic
+    // here is some magic
     var numberOfMembers = test.type(Family.members,"Array")
         .comment("Are there several members, not just a member?")
         .arguments()[0].length;
     test.it(numberOfMembers>5).comment("Is it a big family?");
-    // So if we know how many members there, lets check their age
+    // So if we know how many members there are, let;s check their age
     test.group("Members age",function(){
         for (i=0;i<numberOfMembers;i++) {
             test.it(Family.members[i].age>25)
@@ -102,7 +102,7 @@ test.group("here comes strange tests",function(){
         test.it().comment("yep, here is error"); // add some error to see the trace
     });
 });
-// add final test deep in a group
+// add a final test deep in a group
 test.group("here come strange tests").group("Members age",function(){
     test.it("bye").comment("good");
 });
