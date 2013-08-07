@@ -64,7 +64,7 @@ The first line consists of
 + `comment` - a user-defined text
 
 The second line may consist of:
-+ `description` - text which describes the test type and the result
++ `description` - a text which describes the test type and the result
 + `error` - some type of error signifying that arguments in a test are incorrect
     
     Error displays:
