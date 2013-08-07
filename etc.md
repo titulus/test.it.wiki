@@ -48,7 +48,7 @@ var myIQ = 100; // and value
 var Nothing; // and empty value
 
 test.it("hello world"); // Let"s add some simple tests
-test.it(2+2==5).comment("i badly taught algebra at school"); // with comment
+test.it(2+2==5).comment("i didn't learn algebra at school"); // with comment
 test.it(Infinity>Infinity-1).comment("philosophically is not it?"); // with expression
 // check equalence
 test.it(myIQ,"genious").comment("Am I genious?");
