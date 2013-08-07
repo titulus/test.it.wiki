@@ -70,8 +70,8 @@ The second line may consist of:
     Error displays:
     + `type` - the type of error:
         + `RangeError` - there are more or fewer arguments than expected
-        + `TypeError` - the type of one or more incorrect arguments
-    + `message` - describes an error in more detail
+        + `TypeError` - the type of one or more arguments is incorrect
+    + `message` - describes an error
     + `trace` - the result of [`test.trace()`](API#wiki-test.trace)
     + `error object` - a real error if you need more details
 
@@ -85,7 +85,7 @@ The last line consists of:
         ```javascript
         if ( value ) {return 'pass'} else {return 'fail'}
         ```
-    So each `value` which passes `if` test will pass `test.it( value )`.
+    So each `value` which will passes `if` test will pass `test.it( value )`.
         ```javascript
 // The next tests will pass
 test.it( 1 );
@@ -107,7 +107,7 @@ test.it( a > 5 );
 test.it( null );
 test.it( NaN );
 
-// The next line will return an error
+// The next lines will return an error
 test.it( );
 test.it( 1, 2, 3 );
 
@@ -132,7 +132,7 @@ test.it( '10', 10 )
 test.it( [1,2,3], [3,2,1] )
 test.it( {a:1,b:2}, {a:1,b:2,c:3} )
     ```
-+ <a name="test.them"></a> `test.them( values )` - checks for all non-false values in the `values`.
++ <a name="test.them"></a> `test.them( values )` - checks for non-false value all elements in the `values` array.
     
     It is similar to [`test.it( value )`](API#wiki-test.it-nonfalse) but checks for non-false more than 1 value, which must be contained in the `values` array.
     ```javascript
@@ -142,7 +142,7 @@ test.them( [1,'text',true,window,alert] )
 // The next tests will fail
 test.them( [1,'text',true,window,alert,false] )
 
-// The next line will return an error
+// The next lines will return an error
 test.them( )
 test.them( 1 )
 test.them( 1, 2 )
@@ -164,14 +164,14 @@ test.type( 'text', 'number' )
 test.type( alert, 'String' )
 test.type( 1, 'function' )
 
-// The next line will return an error
+// The next lines will return an error
 test.type( )
 test.type( 1 )
 test.type( 1, 2 )
 test.type( 1, 'myType' )
 test.type( 1, 'number', 3 )
     ```
-+ <a name="test.types"></a> `test.types( values [, type] )` - checks the equality between the types of all values in the `values`. If the `type` is defined - the types of values will be compared with it.
++ <a name="test.types"></a> `test.types( values [, type] )` - checks the equality between the types of all elements in the `values` array. If the `type` is defined - the types of elements will be compared with it.
 
     It is similar to [`test.type( value, type )`](API#wiki-test.type) but checks the types of more than 1 value, which must be contained in the `values` array.
     ```javascript
@@ -184,7 +184,7 @@ test.types( ['asd','dsa'], 'string' )
 test.types( [1,2,'text'] )
 test.types( ['asd','dsa'], 'number' )
 
-// The next line will return an error
+// The next lines will return an error
 test.types( )
 test.types( 1 )
 test.types( 1, 2 )
@@ -210,7 +210,7 @@ The first line:
 + `name` - a user-defined name of the group.
 + `status` - can be `passed`, `failed` or `error`.
 + `counters` - numbers separated by `/` signify the number of passed, failed and error tests/groups.
-+ `time` - time in milliseconds spent on coding in this group.
++ `time` - time in milliseconds spent on executing code in this group.
 + `comment` - a user-defined text.
 
 The second and following lines represent the stack of this group, it may consist of another groups and tests.
@@ -247,7 +247,7 @@ test.group('first group',function(){
     // ... here go the first tests
 });
 
-// returns the link to the group 'group in the first group'
+// returns the link to the group 'group in first group'
 test.group('first group')
     ```
     ####Nesting
@@ -273,7 +273,7 @@ test.group('first group',function(){
     // ... here go the  third tests
 });
 
-// adds tests to the group 'group in the first group'
+// adds tests to the group 'group in first group'
 test.group('first group').group('group in first group',function(){
     // ... here go the fourth tests
 });
@@ -291,7 +291,7 @@ test.group('first group',function(){
 });
     ```
 
-    A group throws an error message if it receives 0 or more than 2 arguments, or if there is 1 argument with a non-existing name:
+    A group throws an error if it receives 0 or more than 2 arguments, or if there is only 1 argument with a non-existing name:
     ```javascript
     test.group( );
     test.group('wrong group',function(){
@@ -303,7 +303,7 @@ test.group('first group',function(){
 ###Attributes:
 + <a name="test.root"></a> `test.root` - returns a zero-level group.
   
-    All results will be shown in it. Any type of output is based on it.
+    All results will get in it. Any type of output is based on it.
 
     An empty root has the structure:
     ```javascript
@@ -365,10 +365,10 @@ test.group('first group',function(){
     ```
 
 ###Chain-closers
-They all return something. So it makes sense to assign to a chain some variable, or to use it like an argument in some function.
+They all return something. So it makes sense to assign chain to some variable, or to use it like an argument in some function.
 + <a name=".result"></a> `.result()` - returns the result of a test/group
     
-    Th returned value has `boolean` type.
+    The returned value has `boolean` type.
     + `true` - if test is passed
     + `false` - otherwise
     ```javascript
@@ -408,7 +408,7 @@ test.it('first','second')
 ```
 
 ##features
-They do not produce any tests or tests manipulations. There are some useful functions, which are used at the core of `test.it` framework.
+They do not produce any tests or tests manipulations. There are some useful functions, which are used in the core of `test.it` framework.
 + <a name="test.typeof"></a> `test.typeof( value )` - determines and returns the type of `value`.
     
     It recognizes `Array`, `Boolean`, `Date`, `Error` (`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `UriError`), `Function`, `NaN` & `Number`, `Object`, `RegExp`, `String`, `Window`, `HTML`, `NodeList`.
