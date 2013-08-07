@@ -6,7 +6,7 @@ You just need to add
 to the end of  `<body>` tag. That's it!
 
 ### Example
-Here is 100 lines of code
+Here are 100 lines of code
 ```javascript
 console.log( // look how do test.typeof() work
     test.typeof(1)
