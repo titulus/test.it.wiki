@@ -27,11 +27,11 @@
   + [`test.trace()`](API#wiki-test.trace)
 
 ##Basic properties
-Basic API availible through `test` object
+Basic API is available through the `test` object
 ###Methods:
-+ <a name="test.done"></a> `test.done()` - outputs the result to the console.
++ <a name="test.done"></a> `test.done()` - outputs the result into the console.
 
-    This method **must be** a last line of code in your tests.
+    This method **must be** the last line of the code in your tests.
 
     example:
     ```javascript
@@ -39,55 +39,55 @@ Basic API availible through `test` object
     var b = 2;
     test.it(a+b === 3);
 
-    test.done(); // outputs result
+    test.done(); // outputs the result
     ```
     ![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
 
 
 ####tests
-Tests is basic functional of *test.it* framework.
+Tests are a basic functional of the *test.it* framework.
 
 They all:
 + check some received value or values;
-+ can receive exact number of arguments *(return an error instead of the value if not)*;
++ can receive the exact number of arguments *(return an error instead of the value if not)*;
 + can be `passed`, `failed` and ended with `error`
-+ add their result in the [current level stack](API#nesting).
++ add their results to the [current level stack](API#nesting).
 
-In output every test looks like:
+The output of each test looks like:
 
 ![tests](http://habrastorage.org/storage2/9d6/261/649/9d6261649b0d302f373a8a172caa91f3.png)
 
-*Every passed test collapsed by default. In screenshot it uncollapsed to be more representable*
+*Each passed test is collapsed by default. In a screenshot it's showed as uncollapsed to look more representative*
 
-First line consist 
-+ `status` - display result of test (`passed`, `failed` or `error`);
-+ `comment` - user-defined text
+The first line consists of
++ `status` - displays the result of a test (`passed`, `failed` or `error`);
++ `comment` - a user-defined text
 
-Second line may to consist:
-+ `description` - text which describe test type and result
-+ `error` - some type of error, signifying that arguments in test is incorrect
+The second line may consist of:
++ `description` - text which describes the test type and the result
++ `error` - some type of error signifying that arguments in a test are incorrect
     
     Error displays:
-    + `type` - type of error:
-        + `RangeError` - there are more or less arguments than expected
-        + `TypeError` - type of one ore more arguments is incorrect
-    + `message` - describe error more understandable
-    + `trace` - result of [`test.trace()`](API#wiki-test.trace)
-    + `error object` - real error if you need mode details
+    + `type` - the type of error:
+        + `RangeError` - there are more or fewer arguments than expected
+        + `TypeError` - the type of one or more incorrect arguments
+    + `message` - describes an error in more detail
+    + `trace` - the result of [`test.trace()`](API#wiki-test.trace)
+    + `error object` - a real error if you need more details
 
-Last line consist:
-+ `arguments` - array of recieved arguments.
+The last line consists of:
++ `arguments` - the array of the received arguments.
 
-#####There are list of all availible tests (v.1.0.0):
+#####There is a list of all available tests (v.1.0.0):
 + <a name="test.it-nonfalse"></a> `test.it( value )` - checks `value` for non-false value.
     
-    Simplify it looks like:
+    Simplified, it looks like:
         ```javascript
         if ( value ) {return 'pass'} else {return 'fail'}
         ```
-    So every `value` which will pass `if` test - will pass `test.it( value )`.
+    So every `value` which will pass `if` test will pass `test.it( value )`.
         ```javascript
-// Next tests will pass
+// The next tests will pass
 test.it( 1 );
 test.it( 'text' );
 test.it( true );
@@ -97,7 +97,7 @@ test.it( 2+2 === 4 );
 var a = 10;
 test.it( a > 5 );
 
-// Next tests will fail
+// The next tests will fail
 test.it( 0 );
 test.it( '' );
 test.it( false );
@@ -107,84 +107,84 @@ test.it( a > 5 );
 test.it( null );
 test.it( NaN );
 
-// Next line will return error
+// The next line will return an error
 test.it( );
 test.it( 1, 2, 3 );
 
-// Next line will throw the ReferenceError and will not be executed
+// The next line will throw the ReferenceError and will not be executed
 test.it( myNotDefinedVariable );
 test.it( myNotDefinedFunction() );
         ```
 + <a name="test.it-equality"></a> `test.it( value1, value2 )` - checks the equality between `value1` & `value2`.
     
-    There are not simply `value1 == value2`. But used `deepCompare()` function from [here](http://stackoverflow.com/a/1144249/1771942). It can compare any type of values, but obviously they must be of the same type.
+    This is not just `value1 == value2`. The `deepCompare()` function is used here which is taken from [here](http://stackoverflow.com/a/1144249/1771942). It can compare any types of values, but obviously they must be of the same type.
     ```javascript
-// Next tests will pass
+// The next tests will pass
 test.it( 5, 5 )
 test.it( 'text', 'text' )
 test.it( [1,2,3], [1,2,3] )
 test.it( {a:1,b:2}, {a:1,b:2} )
 
-// Next tests will fail
+// The next tests will fail
 test.it( 5, 1 )
 test.it( 'text', 'line' )
 test.it( '10', 10 )
 test.it( [1,2,3], [3,2,1] )
 test.it( {a:1,b:2}, {a:1,b:2,c:3} )
     ```
-+ <a name="test.them"></a> `test.them( values )` - checks for non-false all values in an `values`.
++ <a name="test.them"></a> `test.them( values )` - checks for all non-false values in the `values`.
     
-    Is similar to [`test.it( value )`](API#wiki-test.it-nonfalse) but check for non-false more then 1 values, but they must be contained in `values` array.
+    It is similar to [`test.it( value )`](API#wiki-test.it-nonfalse) but checks for non-false more than 1 value, which must be contained in the `values` array.
     ```javascript
-// Next tests will pass
+// The next tests will pass
 test.them( [1,'text',true,window,alert] )
 
-// Next tests will fail
+// The next tests will fail
 test.them( [1,'text',true,window,alert,false] )
 
-// Next line will return error
+// The next line will return an error
 test.them( )
 test.them( 1 )
 test.them( 1, 2 )
 test.them( [1,2], 2 )
     ```
-+ <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of an `value`.
++ <a name="test.type"></a> `test.type( value, type )` - checks the type (`function`, `object`, ...) of the `value`.
     
-    Uses [`test.typeof()`](API#wiki-test.typeof) function - more powerful then common `typeof()`. It recognizes `Array`, `Boolean`, `Date`, `Error` (`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `UriError`), `Function`, `NaN` & `Number`, `Object`, `RegExp`, `String`, `Window`, `HTML`, `NodeList`.
+    It uses [`test.typeof()`](API#wiki-test.typeof) function which is  more powerful than common `typeof()`. It recognizes `Array`, `Boolean`, `Date`, `Error` (`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `UriError`), `Function`, `NaN` & `Number`, `Object`, `RegExp`, `String`, `Window`, `HTML`, `NodeList`.
 
-    There no matter case of type name. Feel free to use 'String' or 'string' or 'StRiNg' etc.
+    There is no matter how the name is written. You can type 'String', or 'string', or 'StRiNg' etc.
     ```javascript
-// Next tests will pass
+// The next tests will pass
 test.type( 1, 'number' )
 test.type( 'text', 'String' )
 test.type( alert, 'function' )
 
-// Next tests will pass
+// The next tests will pass
 test.type( 'text', 'number' )
 test.type( alert, 'String' )
 test.type( 1, 'function' )
 
-// Next line will return error
+// The next line will return an error
 test.type( )
 test.type( 1 )
 test.type( 1, 2 )
 test.type( 1, 'myType' )
 test.type( 1, 'number', 3 )
     ```
-+ <a name="test.types"></a> `test.types( values [, type] )` - checks the equality between types of all values in `values`. If `type` defined - types of values will be compared with it.
++ <a name="test.types"></a> `test.types( values [, type] )` - checks the equality between the types of all values in the `values`. If the `type` is defined - the types of values will be compared with it.
 
-    Is similar to [`test.type( value, type )`](API#wiki-test.type) but check types more then 1 values, but they must be contained in `values` array.
+    It is similar to [`test.type( value, type )`](API#wiki-test.type) but checks the types of more than 1 value, which must be contained in the `values` array.
     ```javascript
-// Next tests will pass
+// The next tests will pass
 test.types( [1,2,3,new Number()] )
 test.types( [1,2], 'number' )
 test.types( ['asd','dsa'], 'string' )
 
-// Next tests will fail
+// The next tests will fail
 test.types( [1,2,'text'] )
 test.types( ['asd','dsa'], 'number' )
 
-// Next line will return error
+// The next line will return an error
 test.types( )
 test.types( 1 )
 test.types( 1, 2 )
@@ -194,104 +194,104 @@ test.types( [1,2], 'number', 3 )
     ```
 
 ###groups
-Groups are extrimly useful tool, which allows multi-level combining tests.
+Groups are an extremely useful tool, which allows multi-level combining of tests.
 
-Like tests, they are:
-+ can be `passed`, `failed` and ended with `error` - it depeds on worth result in their stack
-+ add their result in the [current level stack](API#nesting).
+Like tests, they:
++ can be `passed`, `failed` and ended with `error` - it depends on the worst result in their stack
++ add their result to the [current level stack](API#nesting).
 
-In output groups looks like:
+The output of groups looks like:
 
 ![groups](http://habrastorage.org/storage2/7f5/cc8/cc8/7f5cc8cc8a0e7d8a204baa421c34221e.png)
 
-*Every passed group collapsed by default. In screenshot it uncollapsed to be more representable*
+*Each passed group is collapsed by default. In the screenshot they are shown as uncollapsed to look more representative*
 
-First line:
-+ `name` - user defined name of the group.
+The first line:
++ `name` - a user-defined name of the group.
 + `status` - can be `passed`, `failed` or `error`.
-+ `counters` - numbers separated by `/` signifiers number of passed, failed and error tests/groups.
-+ `time` - time in miliseconds spended on code in this group.
-+ `comment` - user defined text.
++ `counters` - numbers separated by `/` signify the number of passed, failed and error tests/groups.
++ `time` - time in milliseconds spent on coding in this group.
++ `comment` - a user-defined text.
 
-Second and other lines - represent stack of this group, it ma consist another groups and tests.
+The second and following lines represent the stack of this group, it may consist of another groups and tests.
 
 ####There are two ways to use `test.group`
-+ <a name="test.group-new"></a> `test.group( name, function(){ ... } )` - made new group.
++ <a name="test.group-new"></a> `test.group( name, function(){ ... } )` - makes a new group.
     
-    If group already exist, extend it.
+    If the group already exists, it extends it.
     ```javascript
-// will make group 'first group'
+// will make the group 'first group'
 test.group('first group',function(){
-    // ... here goes first tests
+    // ... here go the first tests
 });
 
-// add tests to group 'first group'
+// adds tests to the group 'first group'
 test.group('first group',function(){
-    // ... here goes second tests
+    // ... here go the second tests
 });
     ```
-    Code above is similar to:
+    The code above is similar to:
     ```javascript
-// will make group 'first group'
+// will make the group 'first group'
 test.group('first group',function(){
-    // ... here goes first tests
-    // ... here goes second tests
+    // ... here go the first tests
+    // ... here go the second tests
 });
     ```
-+ <a name="test.group-link"></a> `test.group( name )` - return `test` object - to provide [nesting](API#nesting) and [chaining](API#chaining)
++ <a name="test.group-link"></a> `test.group( name )` - returns the `test` object to provide [nesting](API#nesting) and [chaining](API#chaining)
     
-    Provide transit to next-level group
+    Provides a transit to the next-level group
     ```javascript
-// will make group
+// will make the group
 test.group('first group',function(){
-    // ... here goes first tests
+    // ... here go the first tests
 });
 
-// return link to group 'group in first group'
+// returns the link to the group 'group in the first group'
 test.group('first group')
     ```
     ####Nesting
-    `test.group` provide multi-level nesting. `test.group( name, function(){ ... } )` can be nested in another `test.group( name, function(){ ... } )` like this:
+    `test.group` provides multi-level nesting. `test.group( name, function(){ ... } )` can be nested in another `test.group( name, function(){ ... } )` like this:
     ```javascript
-// will make group with group in it
+// will make the group with a group in it
 test.group('first group',function(){
-    // ... here goes first tests
+    // ... here go the first tests
     test.group('group in first group',function(){
-        // ... here goes second tests
+        // ... here go the second tests
     });
-    // ... here goes third tests
+    // ... here go the third tests
 });
     ```
-    With `test.group( name )` you can use nesting this way
+    With `test.group( name )` you can use nesting in this way
     ```javascript
-// will make group with group in it
+// will make the group with a group in it
 test.group('first group',function(){
-    // ... here goes first tests
+    // ... here go the first tests
     test.group('group in first group',function(){
-        // ... here goes second tests
+        // ... here go the second tests
     });
-    // ... here goes third tests
+    // ... here go the  third tests
 });
 
-// add tests to group 'group in first group'
+// adds tests to the group 'group in the first group'
 test.group('first group').group('group in first group',function(){
-    // ... here goes fourth tests
+    // ... here go the fourth tests
 });
     ```
-    Code above is similar to: 
+    The code above is similar to: 
     ```javascript
-// will make group with group in it
+// will make the group with a group in it
 test.group('first group',function(){
-    // ... here goes first tests
+    // ... here go the first tests
     test.group('group in first group',function(){
-        // ... here goes second tests
-        // ... here goes fourth tests
+        // ... here go the second tests
+        // ... here go the fourth tests
     });
-    // ... here goes third tests
+    // ... here go the third tests
 });
     ```
 
-    Groups throw error if recieved 0 or more then 2 arguments, or if there are 1 arguments, with non existing name:
+    A group throws an error message if it receives 0 or more than 2 arguments, or if there is 1 argument with a non-existing name:
     ```javascript
     test.group( );
     test.group('wrong group',function(){
@@ -301,11 +301,11 @@ test.group('first group',function(){
     ```
 
 ###Attributes:
-+ <a name="test.root"></a> `test.root` - return zero-level group.
++ <a name="test.root"></a> `test.root` - returns a zero-level group.
   
-    All result will get in it. Any type of output bases on it.
+    All results will be shown in it. Any type of output is based on it.
 
-    Empty root has structure:
+    An empty root has the structure:
     ```javascript
 {
     type: "group",
@@ -321,13 +321,13 @@ test.group('first group',function(){
     stack: []
 }
     ```
-    Every test located outside groups and first-level groups will get into `root.stack`.
+    Every test located outside the groups and the first-level groups will get into `root.stack`.
 
-    When any test/group get into any stack, `result` counters and `status` of current and all previous levels (till `root`) are updates. But counters of `result` mean number of test/groups in current level only.
+    When any test/group gets into any stack, the `result` counters and the `status` of the current and all previous levels (till `root`) are updated. But the counters of the `result` mean the number of test/groups in the current level only.
 
 
 ##Chaining
-Chain - set of functions, starts from Chain-opener, continue by Chain-links *(there is no limit on the number)* and ended with Chain-closer.
+Chain - is a set of functions, which starts from a Chain-opener, is followed by  Chain-links *(there is no limit on the number)* and ends with a Chain-closer.
 ```javascript
 chainOpener().chainLink().chainLink().chainCloser();
 // or
@@ -342,19 +342,19 @@ chainOpener()
 + [groups](API#groups)
 
 ###Chain-links
-+ <a name=".comment"></a> `.comment( text )` - add comment to test/group
++ <a name=".comment"></a> `.comment( text )` - adds a comment to a test/group
     
-    If there are more then one `.comment( text )` in chain - only last will be used.
+    If there are more than one `.comment( text )` in a chain - only the last will be used.
     ```javascript
 test.group('first group',function(){
     test.it(true).comment('test with true argument');
 }).comment('group with only one test');
     ```
-+ <a name=".callback"></a> `.callback( function(){ /* funcIfpass */}[, function(){ /* funcIffail */}[, function(){ /* funcIferror */}]])` - will execute `funcIfpass` if test/group pass, `funcIffail` if it failed, `funcIferror` if it cause error.
++ <a name=".callback"></a> `.callback( function(){ /* funcIfpass */}[, function(){ /* funcIffail */}[, function(){ /* funcIferror */}]])` - will execute `funcIfpass` if a test/group passes, `funcIffail` if it fails, `funcIferror` if it causes an error.
     
     `funcIffail` and `funcIferror` are not required.
     ```javascript
-// will cause two alerts: 'test pass' - first, and 'group pass' - after
+// will cause two alerts: 'test pass' - the first one, and 'group pass' - the following one
 test.group('first group',function(){
     test.it(true).callback(function(){alert('test pass')}
                           ,function(){alert('test fail')}
@@ -365,26 +365,26 @@ test.group('first group',function(){
     ```
 
 ###Chain-closers
-They all return something. So it makes sense to assign chain with closer to some variable, or use it like argument in some function.
-+ <a name=".result"></a> `.result()` - return result of test/group
+They all return something. So it makes sense to assign to a chain some variable, or to use it like an argument in some function.
++ <a name=".result"></a> `.result()` - returns the result of a test/group
     
-    Returned value has `boolean` type.
-    + `true` - if test had pass
+    Th returned value has `boolean` type.
+    + `true` - if test is passed
     + `false` - otherwise
     ```javascript
-// will cause two alerts: 'test true' - first, and 'group true' - after
+// will cause two alerts: 'test true' - the first one, and 'group true' - the following one
 alert('group '+test.group('first group',function(){
     alert('test '+test.it(true).result());
 }).result());
     ```
-+ <a name=".arguments"></a> `.arguments()` - return single argument or array of arguments from test **(not from group!)**
++ <a name=".arguments"></a> `.arguments()` - returns a single argument or an array of arguments from the test **(not from a group!)**
     
-    This is only Chain-closer that can't be used in chains started from `test.group`, because groups are not saves their arguments in arguments array.
+    This is the only Chain-closer that can't be used in chains that start with `test.group`, because groups don't save their arguments in an arguments array.
     ```javascript
-// will cause alert: 'test true'
+// will cause the alert: 'test true'
 alert('test '+test.it(true).arguments());
 
-// even if test cause error, there will be allert: 'test 1,2,3'
+// even if a test causes an error, there will be an alert: 'test 1,2,3'
 alert('test '+test.it(1,2,3).arguments());
     ```
 
@@ -408,8 +408,8 @@ test.it('first','second')
 ```
 
 ##features
-They are not produce any tests or tests manipulations. There are some usefull fuctions, which are used in core of `test.it` framework.
-+ <a name="test.typeof"></a> `test.typeof( value )` - determines and return the type of `value`.
+They do not produce any tests or tests manipulations. There are some useful functions, which are used at the core of `test.it` framework.
++ <a name="test.typeof"></a> `test.typeof( value )` - determines and returns the type of `value`.
     
     It recognizes `Array`, `Boolean`, `Date`, `Error` (`EvalError`, `RangeError`, `ReferenceError`, `SyntaxError`, `TypeError`, `UriError`), `Function`, `NaN` & `Number`, `Object`, `RegExp`, `String`, `Window`, `HTML`, `NodeList`.
     ```javascript
@@ -421,9 +421,9 @@ test.typeof(window); // -> Window
 test.typeof(null); // -> null
 test.typeof(document); // -> HTML
     ```
-+ <a name="test.trace"></a> `test.trace()` - return list *(joined by "\n")* of lines in your code that have been performed to call the current line.
++ <a name="test.trace"></a> `test.trace()` - returns the list *(joined by "\n")* of lines in your code that were performed to call the current line.
     
-    It is not true `trace()` because result are filtered from any lines in core of `test.it` framework
+    It is not a true `trace()` because any links to the code lines of the `test.it` framework were removed from the results
     ```javascript
 (function firstFunction(){
     (function secondFunction(){
@@ -431,7 +431,7 @@ test.typeof(document); // -> HTML
     })()
 })()
     ```
-    Code above will put in console *Chrome*:
+    The code above will put into *Chrome* console the next lines:
     ```
 secondFunction (http://path/to/script.js:3:26)
 firstFunction (http://path/to/script.js:4:7)
