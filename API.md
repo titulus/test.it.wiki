@@ -85,7 +85,7 @@ The last line consists of:
         ```javascript
         if ( value ) {return 'pass'} else {return 'fail'}
         ```
-    So every `value` which will pass `if` test will pass `test.it( value )`.
+    So each `value` which will pass `if` test will pass `test.it( value )`.
         ```javascript
 // The next tests will pass
 test.it( 1 );
