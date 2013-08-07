@@ -111,4 +111,4 @@ test.done();
 ```
 In Chrome Dev console it looks like:
 
-![chorme result](http://habrastorage.org/storage2/862/867/ea4/862867ea409e7ff3bb8a808c46a34b08.png)
+![chrome result](http://habrastorage.org/storage2/862/867/ea4/862867ea409e7ff3bb8a808c46a34b08.png)
