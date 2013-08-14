@@ -17,6 +17,7 @@
 * [Chaining](API#chaining)
   * [Chain-preparatory](API#chain-preparatory)
       + [`.time`](API#wiki-.time)
+      + [`.exclude`](API#wiki-.exclude)
   + [Chain-openers](API#chain-openers)
   * [Chain-links](API#chain-links)
       + [`.comment( text )`](API#wiki-.comment)
@@ -44,7 +45,9 @@ Basic API is available through the `test` object
     ```
     ![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
 
-    But it can be called as group/test [chain-closer](API#chain-closers). In this case, it will output current level group, or group in which chain it was called.
+    But it can be called as group/test [chain-closer](API#chain-closers). In this case, it will output group/test in which chain it was called.
+
+    If it called in some group scope, that group will be outputted.
 
     example:
     ```javascript
@@ -56,6 +59,9 @@ Basic API is available through the `test` object
     ```
     ```javascript
     test.group('first group').done(); // outputs the first group
+    ```
+    ```javascript
+    test.it(someThing).done(); // outputs the test
     ```
 
 
@@ -362,6 +368,16 @@ They add something to a test/group. Added staff can be used inside of test/group
 test.time.it(someThing());
     ```
     ![time](http://habrastorage.org/storage2/453/593/9f7/4535939f7e0a1fdef45769a59d863e67.png)
+
++ <a name=".exclude"></a> `.exclude` - set test/group to be not pushed into current level stack
+    
+    Is reasonable to use it with [`.done()`](API#wiki-.done) *(async tests eg)*, or [`.callback()`](API#wiki-.callback) etc.
+
+    example
+    ```javascript
+alert(test.exclude.it(someThing).result()); // will alert true/false, but the test will not get into current level stack
+test.exclude.group('some group',function(){ ... }).done(); // will output group into console, but the group will not get into current level stack
+    ```
 
 ###Chain-openers
 + [test](API#test)
