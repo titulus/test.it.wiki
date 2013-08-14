@@ -375,8 +375,8 @@ test.time.it(someThing());
 
     example
     ```javascript
-alert(test.exclude.it(someThing).result()); // will alert true/false, but the test will not get into current level stack
-test.exclude.group('some group',function(){ ... }).done(); // will output group into console, but the group will not get into current level stack
+alert(test.exclude.it(someThing).result()); // will alert true/false
+test.exclude.group('some group',function(){ ... }).done(); // will output group into console
     ```
 
 ###Chain-openers
