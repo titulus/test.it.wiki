@@ -1,7 +1,7 @@
 ##Contents
 * [Basic properties](API#basic-properties)
   * [Methods](API#methods)
-      + [`test.done()`](API#wiki-test.done)
+      + [`.done()`](API#wiki-.done)
       * [tests](API#tests):
           + [`test.it( value )`](API#wiki-test.it-nonfalse)
           + [`test.it( value1, value2 )`](API#wiki-test.it-equality)
@@ -29,10 +29,8 @@
 ##Basic properties
 Basic API is available through the `test` object
 ###Methods:
-+ <a name="test.done"></a> `test.done()` - outputs the result into the console.
-
-    This method **must be** the last line of the code in your tests.
-
++ <a name=".done"></a> `.done()` - outputs the [`root`](API#wiki-test.root) into the console.
+    The usual way - to call this method after all tests and groups.
     example:
     ```javascript
     var a = 1;
@@ -42,6 +40,20 @@ Basic API is available through the `test` object
     test.done(); // outputs the result
     ```
     ![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
+
+    But it can be called as group/test [chain-closer](API#chain-closers). In this case, it will output current level group, or group in which chain it was called.
+
+    example:
+    ```javascript
+    test.group('first group',function(){
+        // ... here goes the tests
+
+        test.done(); // outputs the first group
+    });
+    ```
+    ```javascript
+    test.group('first group').done(); // outputs the first group
+    ```
 
 
 ####tests
