@@ -15,10 +15,13 @@
   * [Attributes](API#attributes)
       + [`test.root`](API#wiki-test.root)
 * [Chaining](API#chaining)
+  * [Chain-preparatory](API#chain-preparatory)
+      + [`.time`](API#wiki-.time)
   + [Chain-openers](API#chain-openers)
   * [Chain-links](API#chain-links)
       + [`.comment( text )`](API#wiki-.comment)
       + [`.callback( funcIfpass [, funcIffail [, funcIferror]])`](API#wiki-.callback)
+      + [`.addTrace( level )`](API#wiki-.addTrace)
   * [Chain-closers](API#chain-closers)
       + [`.result()`](API#wiki-.result)
       + [`.arguments()`](API#wiki-.arguments)
@@ -339,15 +342,26 @@ test.group('first group',function(){
 
 
 ##Chaining
-Chain - is a set of functions, which starts from a Chain-opener, is followed by  Chain-links *(there is no limit on the number)* and ends with a Chain-closer.
+Chain - is a set of functions, which starts from a Chain-opener *(with Chain-preporatory)*, is followed by Chain-links *(there is no limit on the number)* and ends with a Chain-closer.
 ```javascript
-chainOpener().chainLink().chainLink().chainCloser();
+chainPreporatory.chainOpener().chainLink().chainLink().chainCloser();
 // or
-chainOpener()
+chainPreporatory.chainOpener()
   .chainLink()
   .chainLink()
   .chainCloser();
 ```
+
+###Chain-preparatory
+They add something to a test/group. Added staff can be used inside of test/group by core of `testit` framework. They must be called between `test` and `chainOpener`
+
++ <a name=".time"></a> `.time` - adds spended time to the test
+    
+    example
+    ```javascript
+test.time.it(someThing());
+    ```
+    ![time](http://habrastorage.org/storage2/453/593/9f7/4535939f7e0a1fdef45769a59d863e67.png)
 
 ###Chain-openers
 + [test](API#test)
@@ -375,6 +389,24 @@ test.group('first group',function(){
            ,function(){alert('group fail')}
            ,function(){alert('group error')});
     ```
++ <a name=".addTrace"></a> `.addTrace( level )` - adds trace to a test/group.
+    
+    `level` - Number of trace lines which will be added
+
+    if `level` undefined - all trace will be added.
+
+    example:
+    ```javascript
+(function firstFunction() {
+    (function secondFunction() {
+        (function lastFunction() {
+            test.it(1).addTrace(0); // adds only curent line
+            test.it(1).addTrace();  // adds every lines of trace
+        })();
+    })();
+})();
+    ```
+    ![addTrace](http://habrastorage.org/storage2/920/ac3/ee5/920ac3ee58e5074ae87e9a411f8e8e2d.png)
 
 ###Chain-closers
 They all return something. So it makes sense to assign chain to some variable, or to use it like an argument in some function.
