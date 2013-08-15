@@ -38,4 +38,5 @@ test.group('first group').group('second group',function(){ ... });
 
 ##[etc](//github.com/titulus/testit/wiki/etc)
 + [Install](//github.com/titulus/testit/wiki/etc#install)
++ [Async](//github.com/titulus/testit/wiki/etc#async)
 + [Example](//github.com/titulus/testit/wiki/etc#example)
