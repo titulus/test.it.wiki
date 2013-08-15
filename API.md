@@ -369,7 +369,7 @@ test.time.it(someThing());
     ```
     ![time](http://habrastorage.org/storage2/453/593/9f7/4535939f7e0a1fdef45769a59d863e67.png)
 
-+ <a name=".exclude"></a> `.exclude` - set test/group to be not pushed into current level stack
++ <a name=".exclude"></a> `.exclude` - makes test/group unpushable into current level group stack
     
     Is reasonable to use it with [`.done()`](API#wiki-.done) *([async](etc#async) tests eg)*, or [`.callback()`](API#wiki-.callback) etc.
 
