@@ -42,8 +42,8 @@ setTimeout(function () {
         .group('async tests',function(){
             test.it(asyncResult);
             test.it(asyncVariable);
-        }).done(); // .done() is required to output result
-}, 2000); // test group will be launched in 2 seconds
+        }).done();
+}, 2000);
 ```
 To prevent pushing results in stack of `root` use [`.exclude`](API#wiki-.exclude)
 ```javascript
