@@ -371,7 +371,7 @@ test.time.it(someThing());
 
 + <a name=".exclude"></a> `.exclude` - set test/group to be not pushed into current level stack
     
-    Is reasonable to use it with [`.done()`](API#wiki-.done) *(async tests eg)*, or [`.callback()`](API#wiki-.callback) etc.
+    Is reasonable to use it with [`.done()`](API#wiki-.done) *([async](API#async) tests eg)*, or [`.callback()`](API#wiki-.callback) etc.
 
     example
     ```javascript
