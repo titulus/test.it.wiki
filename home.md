@@ -15,11 +15,11 @@
 
 example
 ```javascript
-test.it(some)
+test.time.it(some)
      .comment('comment to test')
      .callback(function(){alert('test has been passed')})
      .arguments(); // -> [some]
-test.group('group', function(){ ... })
+test.exclude.group('group', function(){ ... })
      .comment('comment to group')
      .result(); // -> true/false
 ```
