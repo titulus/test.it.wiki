@@ -8,6 +8,7 @@
 
 
 ##[Chaining](//github.com/titulus/testit/wiki/API#chaining)
++ [Chain-preparatory](//github.com/titulus/testit/wiki/API#chain-preparatory) - `.time`, `.exclude`
 + [Chain-openers](//github.com/titulus/testit/wiki/API#chain-openers) - `test.it( value )`, `test.it( value1, value2 )`, `test.them( values )`, `test.type( value, type )`, `test.types( values [, type] )`, `test.group( name [, function(){ ... }] )`
 + [Chain-links](//github.com/titulus/testit/wiki/API#chain-links) -  `.comment( text )` , `.callback( funcIfpass [, funcIffail [, funcIferror]])`
 + [Chain-closers](//github.com/titulus/testit/wiki/API#chain-closers) -  `.result()` , `.arguments()`
@@ -39,4 +40,4 @@ test.group('first group').group('second group',function(){ ... });
 ##[etc](//github.com/titulus/testit/wiki/etc)
 + [Install](//github.com/titulus/testit/wiki/etc#install)
 + [Async](//github.com/titulus/testit/wiki/etc#async)
-+ [Example](//github.com/titulus/testit/wiki/etc#example)
++ [Example](//titulus.github.io/testit/)
