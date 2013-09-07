@@ -1,14 +1,24 @@
-### Install
-You just need to add 
-```html
-<script src='path/to/testit.js'></script>
-```
-to the end of  `<body>` tag. That's it!
+## Install
+There are some differences between usage **testit** in different environment like browser or nodejs.
+
+## Browser
++ First: add core of framework
+  ```html
+  <script src='path/to/testit.js'></script>
+  ```
++ Next: add output strategy
+  ```html
+  <script src='path/to/testit-firebug.js'></script>
+  ```
+
+Hint: add `<script>` tags to the and of your `<body>` tag.
 
 btw you can use this construction:
 ```html
 <!-- framework -->
-<script src='../testit.js'></script>
+<script src='./testit.js'></script>
+<!-- print to firebug console -->
+<script src='./testit-firebug.js'></script>
 <!-- your script -->
 <script src='./script.js'></script>
 <!-- your tests -->
@@ -17,7 +27,28 @@ btw you can use this construction:
 <script>test.done();</script>
 ```
 
-### Async
+### Nodejs
+Add this lines in the beginning of your tests file.
++ First: add core of framework
+    ```javascript
+    test = require('../testit.js');
+    ```
++ Second: add output strategy
+    ```javascript
+    nodeConsole = require('./testit-nodejs.js');
+    ```
++ Third: use it as default printer
+    ```javascript
+    test.printer(new nodeConsole);
+    ```
+
+btw you can use this construction:
+```javascript
+(test = require('../testit.js'))
+     .printer(new (require('../testit-nodejs.js')));
+```
+
+## Async
 To test the async functional use the following structures
 ```javascript
 asyncFunction(); // that function will fill asyncVariable and asyncResult
@@ -45,11 +76,11 @@ setTimeout(function () {
         }).done();
 }, 2000);
 ```
-To prevent pushing results in stack of `root` use [`.exclude`](API#wiki-.exclude)
+To prevent pushing results in stack of `root` use [`.x`](API#wiki-.x)
 ```javascript
 // testing group of tests
 setTimeout(function () {
-    test.exclude.group('async tests',function(){
+    test.x().group('async tests',function(){
         test.it(asyncResult);
         test.it(asyncVariable);
     }).done(); // test group will not be pushed into root stack
@@ -57,6 +88,6 @@ setTimeout(function () {
 
 // testing single tests
 setTimeout(function () {
-     test.exclude.it(asyncVariable).done(); // test will not be pushed into root stack
+     test.x().it(asyncVariable).done(); // test will not be pushed into root stack
 }, 2000);
 ```
