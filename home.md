@@ -1,7 +1,7 @@
 ##[Properties](//github.com/titulus/testit/wiki/API)
 + [tests](//github.com/titulus/testit/wiki/API#tests) - `test.it()`, `test.them()`, `test.is()`, `test.are()`.
 + [groups](//github.com/titulus/testit/wiki/API#groups) - `test.group()`.
-+ [modifiers](//github.com/titulus/testit/wiki/API#modifiers) - `.comment()`, `.addTime()`, `addTrace()`, `.callback()`, `.result()`, `.arguments()`, `.done()`, `.x()`.
++ [modifiers](//github.com/titulus/testit/wiki/API#modifiers) - `.comment()`, `.addTime()`, `addTrace()`, `.callback()`, `.result()`, `.arguments()`, `.done()`, `.exclude`(`.x`).
 + [root](//github.com/titulus/testit/wiki/API#wiki-test.getroot) - `test.getRoot()`, `test.r()`.
 + [features](//github.com/titulus/testit/wiki/API#features) - `test.typeof()`, `test.trace()`.
 
@@ -12,7 +12,7 @@ test.addTime().it(some)
      .comment('comment to test')
      .callback(function(){alert('test has been passed')})
      .arguments(); // -> [some]
-test.x().group('excluded group', function(){ ... })
+test.x.group('excluded group', function(){ ... })
      .comment('comment to group')
      .result(); // -> true/false
 ```
