@@ -31,11 +31,11 @@ btw you can use this construction:
 Add this lines in the beginning of your tests file.
 + First: add core of framework
     ```javascript
-    test = require('../testit.js');
+    test = require('path/to/testit.js');
     ```
 + Second: add output strategy
     ```javascript
-    nodeConsole = require('./testit-nodejs.js');
+    nodeConsole = require('path/to/testit-nodejs.js');
     ```
 + Third: use it as default printer
     ```javascript
@@ -44,8 +44,8 @@ Add this lines in the beginning of your tests file.
 
 btw you can use this construction:
 ```javascript
-(test = require('../testit.js'))
-     .printer(new (require('../testit-nodejs.js')));
+(test = require('./testit.js'))
+     .printer(new (require('./testit-nodejs.js')));
 ```
 
 ## Async
