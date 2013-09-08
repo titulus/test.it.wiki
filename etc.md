@@ -76,11 +76,11 @@ setTimeout(function () {
         }).done();
 }, 2000);
 ```
-To prevent pushing results in stack of `root` use [`.x`](API#wiki-.x)
+To prevent pushing results in stack of `root` use [`.x`](API#wiki-exclude) or [`.exclude`](API#wiki-exclude)
 ```javascript
 // testing group of tests
 setTimeout(function () {
-    test.x().group('async tests',function(){
+    test.x.group('async tests',function(){
         test.it(asyncResult);
         test.it(asyncVariable);
     }).done(); // test group will not be pushed into root stack
@@ -88,6 +88,6 @@ setTimeout(function () {
 
 // testing single tests
 setTimeout(function () {
-     test.x().it(asyncVariable).done(); // test will not be pushed into root stack
+     test.exclude.it(asyncVariable).done(); // test will not be pushed into root stack
 }, 2000);
 ```
