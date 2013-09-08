@@ -1,34 +1,37 @@
 ##Contents
-* [Basic properties](API#basic-properties)
-  * [Methods](API#methods)
-      + [`.done()`](API#wiki-.done)
-      * [tests](API#tests):
-          + [`test.it( value )`](API#wiki-test.it-nonfalse)
-          + [`test.it( value1, value2 )`](API#wiki-test.it-equality)
++ [First of all](API#first-of-all)
+* [Basic functionality](API#basic-functionality)
+  * [tests](API#tests):
+      * [`test.it( value )`](API#wiki-test.it-nonfalse)
           + [`test.them( values )`](API#wiki-test.them)
-          + [`test.type( value, type )`](API#wiki-test.type)
-          + [`test.types( values [, type] )`](API#wiki-test.types)
-      * [groups](API#groups):
-          + [`test.group( name, function(){ ... } )`](API#wiki-test.group-new)
-          + [`test.group( name )`](API#wiki-test.group-link)
-          + [Nesting](API#nesting)
-  * [Attributes](API#attributes)
-      + [`test.root`](API#wiki-test.root)
-* [Chaining](API#chaining)
-  * [Chain-preparatory](API#chain-preparatory)
-      + [`.time`](API#wiki-.time)
-      + [`.exclude`](API#wiki-.exclude)
-  + [Chain-openers](API#chain-openers)
-  * [Chain-links](API#chain-links)
-      + [`.comment( text )`](API#wiki-.comment)
-      + [`.callback( funcIfpass [, funcIffail [, funcIferror]])`](API#wiki-.callback)
-      + [`.addTrace( level )`](API#wiki-.addTrace)
-  * [Chain-closers](API#chain-closers)
-      + [`.result()`](API#wiki-.result)
+      + [`test.it( value1, value2 )`](API#wiki-test.it-equality)
+      * [`test.is( value, type )`](API#wiki-test.type)
+          + [`test.are( values [, type] )`](API#wiki-test.types)
+  * [groups](API#groups):
+      + [`test.group( name, function(){ ... } )`](API#wiki-test.group-new)
+      + [`test.group( name )`](API#wiki-test.group-link)
+* [Modifiers](API#modifiers)
+  + [`.comment( text )`](API#wiki-.comment)
+  + [`.addTrace( [level] )`](API#wiki-.addTrace)
+  + [`.callback( funcIfpass [, funcIffail [, funcIferror]])`](API#wiki-.callback)
+  * [Prior modifiers](API#prior-modifiers)
+      + [`.addTime()`](API#wiki-.addtime)
+      + [`.exclude`](API#wiki-.exclude) or [`.x`](API#wiki-.exclude)
+  * [Final modifiers](API#final-modifiers)
       + [`.arguments()`](API#wiki-.arguments)
-* [features](API#features):
+      + [`.result()`](API#wiki-.result)
+      + [`.done()`](API#wiki-.done)
+* [Core](API#core)
+  + [`test.getRoot()`](API#wiki-test.getroot)
+  + [`test.printer()`](API#wiki-test.printer)  
+* [Features](API#features):
   + [`test.typeof( value )`](API#wiki-test.typeof)
   + [`test.trace()`](API#wiki-test.trace)
+
+## First of all
+All API is available only through the `test` object. It can be called directly, or after the other functions.
+
+I advise you to read [named parameter idiom (method chaining)](http://en.wikipedia.org/wiki/Method_chaining)
 
 ##Basic properties
 Basic API is available through the `test` object
