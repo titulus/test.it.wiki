@@ -3,50 +3,59 @@ There are some differences between usage **testit** in different environment lik
 
 ## Browser
 + First: add core of framework
-  ```html
-  <script src='path/to/testit.js'></script>
-  ```
-+ Next: add output strategy
-  ```html
-  <script src='path/to/testit-firebug.js'></script>
-  ```
+    ```html
+<script src='path/to/testit.js'></script>
+    ```
+  + Next: add output strategy and set firebugConsole as default printer 
+    ```html
+<script src='path/to/testit-firebug.js'></script>
+<script>test.printer(firebugConsole);</script>
+    ```
 
-Hint: add `<script>` tags to the and of your `<body>` tag.
+  Hint: add `<script>` tags to the and of your `<body>` tag.
 
-btw you can use this construction:
-```html
+  btw you can use this construction:
+  ```html
 <!-- framework -->
-<script src='./testit.js'></script>
+<script src='./test.it.js'></script>
 <!-- print to firebug console -->
-<script src='./testit-firebug.js'></script>
+<script src='./test.it-firebug.js'></script>
+<!-- set firebugConsole as default printer  -->
+<script>test.printer(firebugConsole);</script>
 <!-- your script -->
 <script src='./script.js'></script>
 <!-- your tests -->
 <script src='./tests.js'></script>
 <!-- a trick to not worry about the call of test.print() -->
 <script>test.print();</script>
-```
+    ```
+    Of course you can include this line in top of your tests script.
+    ```javascript
+test.printer(firebugConsole);
+    ```
+    and this - in bottom
+    ```javascript
+test.print();
+    ```
+
 
 ### Nodejs
-Add this lines in the beginning of your tests file.
-+ First: add core of framework
-    ```javascript
-    test = require('path/to/testit.js');
++ First: install framework and output module
+    ```bash
+npm install 'test.it'
+npm install 'test.it-nodejs'
     ```
-+ Second: add output strategy
++ First: add core of framework and output module, make it as default printer
     ```javascript
-    nodeConsole = require('path/to/testit-nodejs.js');
+test = require('test.it');
+nodeConsole = require('test.it-nodejs');
+test.printer(nodeConsole);
     ```
-+ Third: use it as default printer
+    btw you can use this construction:
     ```javascript
-    test.printer(new nodeConsole);
+(test = require('test.it')).printer(require('test.it-nodejs'));
     ```
-
-btw you can use this construction:
-```javascript
-(test = require('./testit.js'))
-     .printer(new (require('./testit-nodejs.js')));
-```
+    **Output module is not required!**
 
 ## Async
 To test the async functional use the following structures
