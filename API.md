@@ -22,7 +22,7 @@
   * [Final modifiers](API#final-modifiers)
       + [`.arguments()`](API#wiki-.arguments)
       + [`.result()`](API#wiki-.result)
-      + [`.print()`](API#wiki-.print)
+      + [`.print( [otherPrinter] )`](API#wiki-.print)
 * [Core](API#core)
   + [`test.getRoot()`](API#wiki-test.getroot)
   + [`test.printer()`](API#wiki-test.printer)  
