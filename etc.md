@@ -6,16 +6,17 @@ There are some differences between usage **testit** in different environment lik
     ```html
 <script src='path/to/testit.js'></script>
     ```
-  + Next: add output strategy and set firebugConsole as default printer 
++ Next: add output strategy and set firebugConsole as default printer 
     ```html
 <script src='path/to/testit-firebug.js'></script>
 <script>test.printer(firebugConsole);</script>
     ```
+    Of course you can include `test.printer(firebugConsole);` in your tests script.
 
-  Hint: add `<script>` tags to the and of your `<body>` tag.
+*Hint: add `<script>` tags to the and of your `<body>` tag.*
 
-  btw you can use this construction:
-  ```html
+btw you can use this construction:
+```html
 <!-- framework -->
 <script src='./test.it.js'></script>
 <!-- print to firebug console -->
@@ -28,15 +29,7 @@ There are some differences between usage **testit** in different environment lik
 <script src='./tests.js'></script>
 <!-- a trick to not worry about the call of test.print() -->
 <script>test.print();</script>
-    ```
-    Of course you can include this line in top of your tests script.
-    ```javascript
-test.printer(firebugConsole);
-    ```
-    and this - in bottom
-    ```javascript
-test.print();
-    ```
+```
 
 
 ### Nodejs
@@ -45,7 +38,7 @@ test.print();
 npm install 'test.it'
 npm install 'test.it-nodejs'
     ```
-+ First: add core of framework and output module, make it as default printer
++ Second: add core of framework and output module, set it as default printer
     ```javascript
 test = require('test.it');
 nodeConsole = require('test.it-nodejs');
@@ -55,7 +48,7 @@ test.printer(nodeConsole);
     ```javascript
 (test = require('test.it')).printer(require('test.it-nodejs'));
     ```
-    **Output module is not required!**
+    *Output module is not required!*
 
 ## Async
 To test the async functional use the following structures
