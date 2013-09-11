@@ -383,7 +383,7 @@ alert('group '+test.group('first group',function(){
     ```javascript
 return test.result();
     ```
-+ <a name=".print"></a> `.print( [otherPrinter] )` - outputs test or group results via default [`printer`](API#wiki-.printer). If `otherPrinter` defined - outputs via him.
++ <a name=".print"></a> `.print( [otherPrinter] )` - outputs test or group results via default [`printer`](API#wiki-test.printer). If `otherPrinter` defined - outputs via him.
     ```javascript
 test.group('first group',function(){
     test.it(someThing).print(); // outputs the test
@@ -404,7 +404,7 @@ test.group('first group',function(){
 
     The common way - to call this method after all tests and groups.
     example:
-```javascript
+    ```javascript
 var a = 1;
 var b = 2;
 test.it(a+b === 3);
