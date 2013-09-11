@@ -1,7 +1,7 @@
 ##[Properties](//github.com/titulus/testit/wiki/API)
 + [tests](//github.com/titulus/testit/wiki/API#tests) - `test.it()`, `test.them()`, `test.is()`, `test.are()`.
 + [groups](//github.com/titulus/testit/wiki/API#groups) - `test.group()`.
-+ [modifiers](//github.com/titulus/testit/wiki/API#modifiers) - `.comment()`, `.addTime()`, `addTrace()`, `.callback()`, `.result()`, `.arguments()`, `.done()`, `.exclude`(`.x`).
++ [modifiers](//github.com/titulus/testit/wiki/API#modifiers) - `.comment()`, `.addTime()`, `addTrace()`, `.callback()`, `.result()`, `.arguments()`, `.print()`, `.exclude`(`.x`).
 + [root](//github.com/titulus/testit/wiki/API#wiki-test.getroot) - `test.getRoot()`, `test.r()`.
 + [features](//github.com/titulus/testit/wiki/API#features) - `test.typeof()`, `test.trace()`.
 
