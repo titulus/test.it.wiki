@@ -23,8 +23,8 @@ btw you can use this construction:
 <script src='./script.js'></script>
 <!-- your tests -->
 <script src='./tests.js'></script>
-<!-- a trick to not worry about the call of test.done() -->
-<script>test.done();</script>
+<!-- a trick to not worry about the call of test.print() -->
+<script>test.print();</script>
 ```
 
 ### Nodejs
@@ -58,12 +58,12 @@ setTimeout(function () {
     test.group('async tests',function(){
         test.it(asyncResult);
         test.it(asyncVariable);
-    }).done(); // .done() is required to output result
+    }).print(); // .print() is required to output result
 }, 2000); // test group will be launched in 2 seconds
 
 // testing single tests
 setTimeout(function () {
-     test.it(asyncVariable).done(); // .done() is required to output result
+     test.it(asyncVariable).print(); // .print() is required to output result
 }, 2000); // test will be launched in 2 seconds
 ```
 Tests and groups in setTimeout function will be run in `root` scope. For running in some group scope use group [nesting](API#nesting).
@@ -73,7 +73,7 @@ setTimeout(function () {
         .group('async tests',function(){
             test.it(asyncResult);
             test.it(asyncVariable);
-        }).done();
+        }).print();
 }, 2000);
 ```
 To prevent pushing results in stack of `root` use [`.x`](API#wiki-exclude) or [`.exclude`](API#wiki-exclude)
@@ -83,11 +83,11 @@ setTimeout(function () {
     test.x.group('async tests',function(){
         test.it(asyncResult);
         test.it(asyncVariable);
-    }).done(); // test group will not be pushed into root stack
+    }).print(); // test group will not be pushed into root stack
 }, 2000);
 
 // testing single tests
 setTimeout(function () {
-     test.exclude.it(asyncVariable).done(); // test will not be pushed into root stack
+     test.exclude.it(asyncVariable).print(); // test will not be pushed into root stack
 }, 2000);
 ```
