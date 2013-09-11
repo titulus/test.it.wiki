@@ -22,7 +22,7 @@
   * [Final modifiers](API#final-modifiers)
       + [`.arguments()`](API#wiki-.arguments)
       + [`.result()`](API#wiki-.result)
-      + [`.done()`](API#wiki-.done)
+      + [`.print()`](API#wiki-.print)
 * [Core](API#core)
   + [`test.getRoot()`](API#wiki-test.getroot)
   + [`test.printer()`](API#wiki-test.printer)  
@@ -353,7 +353,7 @@ test.addTime().it(someThing());
     example
     ```javascript
 alert(test.exclude.it(someThing).result()); // will alert true/false
-test.x.group('some group',function(){ ... }).done(); // will output group into console
+test.x.group('some group',function(){ ... }).print(); // will output group into console
     ```
 
 #### Final modifiers
@@ -383,14 +383,14 @@ alert('group '+test.group('first group',function(){
     ```javascript
 return test.result();
     ```
-+ <a name=".done"></a> `.done()` - outputs test or group results.
++ <a name=".print"></a> `.print()` - outputs test or group results.
     ```javascript
 test.group('first group',function(){
-    test.it(someThing).done(); // outputs the test
-}).done(); // outputs the first group
+    test.it(someThing).print(); // outputs the test
+}).print(); // outputs the first group
 
 // there are another way to output groups
-test.group('first group').done(); // outputs the first group
+test.group('first group').print(); // outputs the first group
     ```
 
     if it's was called directly from `test` object - outputs group of curent scope.
@@ -398,7 +398,7 @@ test.group('first group').done(); // outputs the first group
     test.group('first group',function(){
         // ... here goes the tests
 
-        test.done(); // outputs the first group
+        test.print(); // outputs the first group
     });
     ```
 
@@ -409,9 +409,9 @@ test.group('first group').done(); // outputs the first group
     var b = 2;
     test.it(a+b === 3);
 
-    test.done(); // outputs the result
+    test.print(); // outputs the result
     ```
-    ![test.done()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
+    ![test.print()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
 
 #### Combination
 There are modifiers-chaining availible. So you can use chains like this.
