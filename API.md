@@ -383,7 +383,7 @@ alert('group '+test.group('first group',function(){
     ```javascript
 return test.result();
     ```
-+ <a name=".print"></a> `.print()` - outputs test or group results.
++ <a name=".print"></a> `.print( [otherPrinter] )` - outputs test or group results via default [`printer`](API#wiki-.printer). If `otherPrinter` defined - outputs via him.
     ```javascript
 test.group('first group',function(){
     test.it(someThing).print(); // outputs the test
@@ -395,23 +395,28 @@ test.group('first group').print(); // outputs the first group
 
     if it's was called directly from `test` object - outputs group of curent scope.
     ```javascript
-    test.group('first group',function(){
-        // ... here goes the tests
+test.group('first group',function(){
+    // ... here goes the tests
 
-        test.print(); // outputs the first group
-    });
+    test.print(); // outputs the first group
+});
     ```
 
     The common way - to call this method after all tests and groups.
     example:
-    ```javascript
-    var a = 1;
-    var b = 2;
-    test.it(a+b === 3);
+```javascript
+var a = 1;
+var b = 2;
+test.it(a+b === 3);
 
-    test.print(); // outputs the result
+test.print(); // outputs all result via default printer
     ```
     ![test.print()](http://habrastorage.org/storage2/65b/b36/154/65bb3615435d5fcb260d3cffb7af70cc.png)
+
+    Output via other printer
+    ```javascript
+test.print(otherPrinter); // outputs all result via otherPrinter
+    ```
 
 #### Combination
 There are modifiers-chaining availible. So you can use chains like this.
