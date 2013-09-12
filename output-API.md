@@ -25,7 +25,7 @@ To tell the truth, for that moment (v1.2.1), there is only one public method [`.
 ## List
 + ['test.it-firebug'](https://github.com/titulus/testit/blob/master/test.it-firebug.js) - outputs via Web Console API.
   Example in Google Chrome
-  ![chrome](http://makescreen.ru/i/e36c94b13a4d177f9ea00bbcdaa5ef.png)
+  ![chrome](http://makescreen.ru/i/0953f955fd8082a52948528a594313.png)
 + ['test.it-nodej'](https://github.com/titulus/test.it-nodejs) - outputs via console in node.js
   Example in WindowsXP shell
   ![winxp](http://makescreen.ru/i/d049cc46847023ba696bb72d3a1c26.png)
